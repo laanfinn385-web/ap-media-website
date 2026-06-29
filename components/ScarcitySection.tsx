@@ -34,7 +34,7 @@ export default function ScarcitySection() {
             Maximaal <span style={{ color: PURPLE }}>4 plekken</span> per maand.
           </h3>
           <p style={{ fontSize: 15, color: "#555", margin: 0 }}>
-            Omdat elk traject persoonlijk begeleid wordt, accepteren we maandelijks een beperkt aantal coaches.
+            Omdat elk traject persoonlijk begeleid wordt, accepteer ik maandelijks een beperkt aantal coaches.
           </p>
         </div>
 

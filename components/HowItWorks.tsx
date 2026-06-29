@@ -12,7 +12,7 @@ const PURPLE = "#3B0F66";
 const SPARK = "#F37338";
 
 const steps = [
-  { n: "01", h: "Wij bouwen alles voor je", body: "Content systeem, AI-chatbot, email flow — volledig op maat voor jouw business. Jij hoeft niks te installeren of uit te zoeken.", tag: "WEEK 1" },
+  { n: "01", h: "Ik bouw alles voor je", body: "Content systeem, AI-chatbot, email flow — volledig op maat voor jouw business. Jij hoeft niks te installeren of uit te zoeken.", tag: "WEEK 1" },
   { n: "02", h: "Jij hoeft alleen nog te filmen", body: "Alles staat voor je klaar — het enige wat jij nog hoeft te doen is te filmen. Ik edit het voor je en zet het op al je socials.", tag: "DOORLOPEND" },
   { n: "03", h: "Jouw agenda vult zich", body: "Gekwalificeerde leads boeken zelf een intake in. Geen koude acquisitie. Geen gejaag. Gewoon een volle agenda.", tag: "VANAF WEEK 3" },
 ];

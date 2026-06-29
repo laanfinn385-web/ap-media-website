@@ -50,7 +50,7 @@ export default function FinalCTA() {
           </h2>
 
           <p style={{ fontSize: 19, lineHeight: 1.5, fontWeight: 450, color: "rgba(243,240,238,0.85)", margin: "0 auto 40px", maxWidth: 580 }}>
-            Geen verplichtingen. Geen verkooppraatje. We kijken samen of het een match is.
+            Geen verplichtingen. Geen verkooppraatje. Ik kijk met jou of het een match is.
           </p>
 
           <div style={{ display: "flex", justifyContent: "center", marginBottom: 32 }}>

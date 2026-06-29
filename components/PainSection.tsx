@@ -54,7 +54,7 @@ export default function PainSection() {
               tijd voor hebt — en eerlijk gezegd ook niet voor opgeleid bent.
             </p>
             <p style={{ fontSize: 18, lineHeight: 1.55, fontWeight: 500, color: "#141413", margin: 0, maxWidth: 480 }}>
-              Dat is precies waar wij voor gebouwd zijn.
+              Dat is precies waar ik voor gebouwd ben.
             </p>
           </div>
         </div>

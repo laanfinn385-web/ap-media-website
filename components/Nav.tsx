@@ -61,7 +61,7 @@ export default function Nav() {
           transition: "box-shadow 240ms cubic-bezier(0.4,0,0.2,1), background 240ms cubic-bezier(0.4,0,0.2,1)",
         }}
       >
-        <div className="nav-logo" style={{ display: "inline-flex", alignItems: "center" }}>
+        <a href="/" style={{ display: "inline-flex", alignItems: "center", textDecoration: "none" }}>
           <Image
             src="/assets/logo-web.png"
             alt="A&P Media"
@@ -70,7 +70,7 @@ export default function Nav() {
             style={{ height: 53, width: "auto", display: "block", objectFit: "contain" }}
             priority
           />
-        </div>
+        </a>
 
         <a
           href="https://cal.com/finn-ap-media/groeigesprek"

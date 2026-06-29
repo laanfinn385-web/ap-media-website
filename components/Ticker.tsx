@@ -6,7 +6,7 @@ const items = [
   "Volledig beheerd",
   "NL-only",
   "Maandelijks ≤4 plekken",
-  "Garantie of we werken gratis door",
+  "Garantie of ik werk gratis door",
 ];
 
 // 4 copies per group so one group is always wider than the viewport.

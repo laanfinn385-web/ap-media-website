@@ -28,11 +28,16 @@ export default function Footer() {
     <footer ref={footerRef} className="footer-inner" style={{ background: "#141413", color: "#F3F0EE", padding: "56px 32px 32px" }}>
       <div style={{ maxWidth: 1180, margin: "0 auto" }}>
         <div className="footer-top" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 24, marginBottom: 32 }}>
-          <div style={{ display: "inline-flex", alignItems: "center", background: "rgba(255,255,255,0.95)", borderRadius: 8, padding: "4px 10px" }}>
+          <a href="/" style={{ display: "inline-flex", alignItems: "center", background: "rgba(255,255,255,0.95)", borderRadius: 8, padding: "4px 10px", textDecoration: "none" }}>
             <Image src="/assets/logo-web.png" alt="A&P Media" width={85} height={40} style={{ height: 40, width: "auto", display: "block", objectFit: "contain" }} />
-          </div>
+          </a>
 
           <div style={{ display: "flex", gap: 24, fontSize: 14, color: "rgba(243,240,238,0.75)", flexWrap: "wrap" }}>
+            <a href="/partner" style={{ color: "inherit", textDecoration: "none" }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "#F3F0EE")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(243,240,238,0.75)")}>
+              Partner worden
+            </a>
             <a href="/privacy" style={{ color: "inherit", textDecoration: "none" }}
               onMouseEnter={(e) => (e.currentTarget.style.color = "#F3F0EE")}
               onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(243,240,238,0.75)")}>
