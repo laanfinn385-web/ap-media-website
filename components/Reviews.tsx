@@ -12,8 +12,8 @@ const PURPLE = "#3B0F66";
 const SPARK = "#F37338";
 
 const reviews = [
-  { quote: "Met zijn snelle en kundige handelen heeft die een mooi resultaat weten neer te zetten, Dankjewel Finn", name: "Ben V.", role: "Eigenaar Energize Gym", initials: "BV" },
-  { quote: "We zijn tevreden over de samenwerking met dit marketingbedrijf. De communicatie was prettig en professioneel.", name: "Umit U.", role: "Online fitness coach", initials: "UU" },
+  { quote: "With his fast and skilled approach, he managed to deliver a great result. Thanks Finn.", name: "Ben V.", role: "Owner Energize Gym", initials: "BV" },
+  { quote: "We're happy with the collaboration with this marketing company. The communication was pleasant and professional.", name: "Umit U.", role: "Online fitness coach", initials: "UU" },
 ];
 
 export default function Reviews() {
@@ -31,9 +31,9 @@ export default function Reviews() {
     <section ref={sectionRef} style={{ padding: "40px 32px 120px" }}>
       <div style={{ maxWidth: 1180, margin: "0 auto" }}>
         <div className="review-header" style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 56px" }}>
-          <Eyebrow center color={PURPLE} dot={SPARK}>Wat coaches zeggen</Eyebrow>
+          <Eyebrow center color={PURPLE} dot={SPARK}>What coaches say</Eyebrow>
           <h2 style={{ fontSize: "clamp(32px, 4.4vw, 52px)", lineHeight: 1.05, letterSpacing: "-0.025em", fontWeight: 500, color: "#141413", margin: "20px 0 0" }}>
-            Resultaten van <span style={{ color: PURPLE }}>echte coaches.</span>
+            Results from <span style={{ color: PURPLE }}>real coaches.</span>
           </h2>
         </div>
 

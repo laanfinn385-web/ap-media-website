@@ -36,7 +36,7 @@ export default function Footer() {
             <a href="/partner" style={{ color: "inherit", textDecoration: "none" }}
               onMouseEnter={(e) => (e.currentTarget.style.color = "#F3F0EE")}
               onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(243,240,238,0.75)")}>
-              Partner worden
+              Become a partner
             </a>
             <a href="/privacy" style={{ color: "inherit", textDecoration: "none" }}
               onMouseEnter={(e) => (e.currentTarget.style.color = "#F3F0EE")}
@@ -46,14 +46,14 @@ export default function Footer() {
             <a href="/algemene-voorwaarden" style={{ color: "inherit", textDecoration: "none" }}
               onMouseEnter={(e) => (e.currentTarget.style.color = "#F3F0EE")}
               onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(243,240,238,0.75)")}>
-              Algemene voorwaarden
+              Terms and conditions
             </a>
           </div>
         </div>
 
         <div style={{ paddingTop: 24, borderTop: "1px solid rgba(243,240,238,0.15)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16, fontSize: 12, color: "rgba(243,240,238,0.5)" }}>
           <div>© 2026 A&amp;P Media — Articulate Words, Purposeful Impact.</div>
-          <div>Gemaakt voor coaches in Nederland.</div>
+          <div>Made for coaches in the Netherlands.</div>
         </div>
       </div>
     </footer>

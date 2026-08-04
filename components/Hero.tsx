@@ -62,9 +62,9 @@ export default function Hero() {
             }}
           >
             <span style={{ padding: "4px 10px", borderRadius: 999, background: PURPLE, color: "#fff", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em" }}>
-              NIEUW
+              NEW
             </span>
-            Volle Agenda Methode — voor fitness coaches
+            Full Schedule Method — for fitness coaches
             <span style={{ width: 6, height: 6, borderRadius: "50%", background: SPARK, display: "inline-block", flexShrink: 0 }} />
           </div>
         </div>
@@ -83,10 +83,10 @@ export default function Hero() {
             maxWidth: 1040,
           }}
         >
-          10 intakegesprekken in 60 dagen —
+          10 intake calls in 60 days —
           <br />
-          <span style={{ color: PURPLE }}>of ik werk </span>
-          <span className="dashline" style={{ color: PURPLE }}>gratis door</span>
+          <span style={{ color: PURPLE }}>or I keep </span>
+          <span className="dashline" style={{ color: PURPLE }}>working for free</span>
           <span style={{ color: PURPLE }}>.</span>
         </h1>
 
@@ -103,9 +103,9 @@ export default function Hero() {
             maxWidth: 720,
           }}
         >
-          Het volledig beheerde groeisysteem voor online fitness coaches in
-          Nederland. Ik plaats de content, volg leads op, en boek intakes
-          rechtstreeks in jouw agenda.
+          The fully managed growth system for online fitness coaches in
+          the Netherlands. I post the content, follow up on leads, and book
+          intakes straight into your calendar.
         </p>
 
         {/* CTAs */}
@@ -134,7 +134,7 @@ export default function Hero() {
             onMouseEnter={(e) => { e.currentTarget.style.background = "#2A0A4A"; e.currentTarget.style.borderColor = "#2A0A4A"; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = PURPLE; e.currentTarget.style.borderColor = PURPLE; }}
           >
-            Plan je gesprek
+            Plan your call
             <Arrow size={15} />
           </a>
           <a
@@ -158,7 +158,7 @@ export default function Hero() {
             onMouseEnter={(e) => { e.currentTarget.style.background = "#141413"; e.currentTarget.style.color = "#F3F0EE"; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.color = "#141413"; }}
           >
-            Hoe het werkt
+            How it works
           </a>
         </div>
 

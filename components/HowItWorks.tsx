@@ -12,9 +12,9 @@ const PURPLE = "#3B0F66";
 const SPARK = "#F37338";
 
 const steps = [
-  { n: "01", h: "Ik bouw alles voor je", body: "Content systeem, AI-chatbot, email flow — volledig op maat voor jouw business. Jij hoeft niks te installeren of uit te zoeken.", tag: "WEEK 1" },
-  { n: "02", h: "Jij hoeft alleen nog te filmen", body: "Alles staat voor je klaar — het enige wat jij nog hoeft te doen is te filmen. Ik edit het voor je en zet het op al je socials.", tag: "DOORLOPEND" },
-  { n: "03", h: "Jouw agenda vult zich", body: "Gekwalificeerde leads boeken zelf een intake in. Geen koude acquisitie. Geen gejaag. Gewoon een volle agenda.", tag: "VANAF WEEK 3" },
+  { n: "01", h: "I build everything for you", body: "Content system, AI chatbot, email flow — fully tailored to your business. You don't have to install or figure out anything.", tag: "WEEK 1" },
+  { n: "02", h: "All you have to do is film", body: "Everything's set up for you — the only thing left for you to do is film. I edit it and post it to all your socials.", tag: "ONGOING" },
+  { n: "03", h: "Your calendar fills up", body: "Qualified leads book their own intake call. No cold outreach. No chasing. Just a full calendar.", tag: "FROM WEEK 3" },
 ];
 
 export default function HowItWorks() {
@@ -34,12 +34,12 @@ export default function HowItWorks() {
     <section id="hoe-het-werkt" ref={sectionRef} className="section-pad-lg" style={{ padding: "120px 32px 80px" }}>
       <div style={{ maxWidth: 1180, margin: "0 auto" }}>
         <div className="hiw-header" style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 64px" }}>
-          <Eyebrow center color={PURPLE} dot={SPARK}>Hoe het werkt</Eyebrow>
+          <Eyebrow center color={PURPLE} dot={SPARK}>How it works</Eyebrow>
           <h2 style={{ fontSize: "clamp(32px, 4.4vw, 52px)", lineHeight: 1.05, letterSpacing: "-0.025em", fontWeight: 500, color: "#141413", margin: "20px 0 16px" }}>
-            Drie simpele stappen.
+            Three simple steps.
           </h2>
           <p style={{ fontSize: 17, color: "#555", margin: 0 }}>
-            Van eerste intakegesprek tot volle agenda — zonder dat jij een uur extra werk hebt.
+            From first intake call to a full calendar — without an hour of extra work for you.
           </p>
         </div>
 

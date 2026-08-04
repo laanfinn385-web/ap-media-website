@@ -13,9 +13,9 @@ const SPARK = "#F37338";
 
 const barHeights = [42, 58, 35, 70, 84, 92, 100];
 const stats = [
-  { target: 7,  label: "Posts geplaatst" },
-  { target: 20, label: "Leads opgevolgd" },
-  { target: 8,  label: "Intakes geboekt" },
+  { target: 7,  label: "Posts published" },
+  { target: 20, label: "Leads followed up" },
+  { target: 8,  label: "Intakes booked" },
 ];
 
 export default function SolutionSection() {
@@ -147,7 +147,7 @@ export default function SolutionSection() {
           {/* Text */}
           <div className="solution-text">
             <Eyebrow color="#F3F0EE" dot={SPARK}>
-              De oplossing
+              The solution
             </Eyebrow>
             <h2
               style={{
@@ -159,17 +159,17 @@ export default function SolutionSection() {
                 margin: "20px 0 28px",
               }}
             >
-              Volle Agenda
+              Full Schedule
               <br />
-              <span style={{ color: SPARK }}>Methode.</span>
+              <span style={{ color: SPARK }}>Method.</span>
             </h2>
             <p style={{ fontSize: 19, lineHeight: 1.55, fontWeight: 450, color: "rgba(243,240,238,0.85)", margin: "0 0 16px", maxWidth: 480 }}>
-              Een volledig gebouwd en beheerd systeem dat dagelijks content
-              plaatst, leads automatisch opvolgt, en intakegesprekken
-              rechtstreeks in jouw agenda boekt.
+              A fully built and managed system that posts content daily,
+              automatically follows up on leads, and books intake calls
+              straight into your calendar.
             </p>
             <p style={{ fontSize: 22, lineHeight: 1.4, fontWeight: 500, color: "#F3F0EE", margin: 0 }}>
-              Jij hoeft alleen maar te coachen.
+              All you have to do is coach.
             </p>
           </div>
 
@@ -186,7 +186,7 @@ export default function SolutionSection() {
           >
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
               <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: PURPLE }}>
-                ● Jouw 7-daagse overzicht
+                ● Your 7-day overview
               </div>
               <span style={{ fontSize: 11, color: "#696969" }}>Live</span>
             </div>

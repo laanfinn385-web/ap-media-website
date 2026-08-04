@@ -12,10 +12,10 @@ const PURPLE = "#3B0F66";
 const SPARK = "#F37338";
 
 const tasks = [
-  { h: "Dagelijks content posten", sub: "Reels, carrousels, captions, hooks — over alle kanalen" },
-  { h: "DM's en leads opvolgen", sub: "Binnen 5 minuten antwoorden. Elke dag. Ook in het weekend." },
-  { h: "Email flows bouwen", sub: "Welkomstreeks, nurture, win-back — geschreven en getest" },
-  { h: "Funnels en automatisering", sub: "Boekingstool, kwalificatieformulier, agenda-koppeling" },
+  { h: "Posting content daily", sub: "Reels, carousels, captions, hooks — across every channel" },
+  { h: "Following up on DMs and leads", sub: "Reply within 5 minutes. Every day. Weekends too." },
+  { h: "Building email flows", sub: "Welcome sequence, nurture, win-back — written and tested" },
+  { h: "Funnels and automation", sub: "Booking tool, qualification form, calendar integration" },
 ];
 
 export default function PainSection() {
@@ -39,22 +39,22 @@ export default function PainSection() {
         {/* Left column */}
         <div className="pain-left" style={{ position: "relative" }}>
           <div className="pain-watermark mob-hide" style={{ position: "absolute", left: -8, top: -10, fontSize: 130, fontWeight: 500, letterSpacing: "-0.04em", color: "#EEE8DF", lineHeight: 0.9, pointerEvents: "none", userSelect: "none" }}>
-            De<br />pijn
+            The<br />pain
           </div>
           <div style={{ position: "relative" }}>
-            <Eyebrow color={PURPLE} dot={SPARK}>Het probleem</Eyebrow>
+            <Eyebrow color={PURPLE} dot={SPARK}>The problem</Eyebrow>
             <h2 style={{ fontSize: "clamp(32px, 4.4vw, 52px)", lineHeight: 1.05, letterSpacing: "-0.025em", fontWeight: 500, color: "#141413", margin: "20px 0 24px" }}>
-              Jij bent een goede coach.
+              You're a great coach.
               <br />
-              Maar je agenda is <span style={{ color: PURPLE }}>niet vol.</span>
+              But your calendar isn't <span style={{ color: PURPLE }}>full.</span>
             </h2>
             <p style={{ fontSize: 18, lineHeight: 1.55, fontWeight: 450, color: "#262627", margin: "0 0 20px", maxWidth: 480 }}>
-              Niet omdat je aanbod slecht is. Maar omdat consistente content,
-              leadopvolging en geautomatiseerde systemen dingen zijn waar jij geen
-              tijd voor hebt — en eerlijk gezegd ook niet voor opgeleid bent.
+              Not because your offer is bad. But because consistent content,
+              lead follow-up and automated systems are things you don't have
+              time for — and honestly, weren't trained for either.
             </p>
             <p style={{ fontSize: 18, lineHeight: 1.55, fontWeight: 500, color: "#141413", margin: 0, maxWidth: 480 }}>
-              Dat is precies waar ik voor gebouwd ben.
+              That's exactly what I was built for.
             </p>
           </div>
         </div>
@@ -62,7 +62,7 @@ export default function PainSection() {
         {/* Right card */}
         <div className="pain-right" style={{ background: "#FCFBFA", borderRadius: 32, padding: 32, boxShadow: "0 4px 24px rgba(0,0,0,0.04)" }}>
           <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "#696969", marginBottom: 20 }}>
-            ● WAT JE NU NIET DOET
+            ● WHAT YOU'RE NOT DOING RIGHT NOW
           </div>
           {tasks.map((t, i) => (
             <div key={i} className="pain-item" style={{ display: "flex", alignItems: "flex-start", gap: 16, padding: "16px 0", borderBottom: i < tasks.length - 1 ? "1px solid #EEE8DF" : "none" }}>
@@ -74,7 +74,7 @@ export default function PainSection() {
                 <div style={{ fontSize: 13, color: "#696969", lineHeight: 1.4 }}>{t.sub}</div>
               </div>
               <span style={{ marginLeft: "auto", flexShrink: 0, padding: "4px 10px", borderRadius: 999, background: "#EEE8DF", color: "#9A3A0A", fontSize: 10, fontWeight: 700, letterSpacing: "0.06em" }}>
-                KOST UREN
+                COSTS HOURS
               </span>
             </div>
           ))}

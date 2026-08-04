@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
   const email: string = (body.email ?? "").trim().toLowerCase();
 
   if (!EMAIL_RE.test(email)) {
-    return NextResponse.json({ error: "Ongeldig e-mailadres." }, { status: 400 });
+    return NextResponse.json({ error: "Invalid email address." }, { status: 400 });
   }
 
   // Log to Google Sheet — don't fail the request if Sheets is misconfigured yet

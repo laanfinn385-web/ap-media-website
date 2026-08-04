@@ -3,10 +3,10 @@ const PURPLE = "#3B0F66";
 
 const items = [
   "Zero ad spend",
-  "Volledig beheerd",
+  "Fully managed",
   "NL-only",
-  "Maandelijks ≤4 plekken",
-  "Garantie of ik werk gratis door",
+  "≤4 spots monthly",
+  "Guarantee or I work for free",
 ];
 
 // 4 copies per group so one group is always wider than the viewport.

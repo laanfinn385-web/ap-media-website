@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const SPARK = "#F37338";
 
-const pills = ["Geen verborgen kosten", "Geen lange contracten", "Volledig op resultaat"];
+const pills = ["No hidden costs", "No long contracts", "Fully results-based"];
 
 export default function GuaranteeSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -147,12 +147,12 @@ export default function GuaranteeSection() {
               padding: 12,
             }}
           >
-            GARANTIE OF GRATIS
+            GUARANTEE OR FREE
           </div>
         </div>
 
         <Eyebrow center color="#F3F0EE" dot={SPARK}>
-          De garantie
+          The guarantee
         </Eyebrow>
 
         <h2
@@ -167,9 +167,9 @@ export default function GuaranteeSection() {
             position: "relative",
           }}
         >
-          10 intakegesprekken
+          10 intake calls
           <br />
-          in <span style={{ color: SPARK }}>60 dagen.</span>
+          in <span style={{ color: SPARK }}>60 days.</span>
         </h2>
 
         <p
@@ -183,7 +183,7 @@ export default function GuaranteeSection() {
             position: "relative",
           }}
         >
-          Gegarandeerd — of ik werk gratis door totdat je ze hebt.
+          Guaranteed — or I keep working for free until you have them.
         </p>
 
         <p
@@ -197,7 +197,7 @@ export default function GuaranteeSection() {
             position: "relative",
           }}
         >
-          Jij draagt nul risico. Ik stop niet totdat je succesvol bent.
+          You carry zero risk. I don't stop until you're successful.
         </p>
 
         <div

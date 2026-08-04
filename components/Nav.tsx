@@ -98,7 +98,7 @@ export default function Nav() {
           onMouseEnter={(e) => (e.currentTarget.style.background = "#2A0A4A")}
           onMouseLeave={(e) => (e.currentTarget.style.background = "#3B0F66")}
         >
-          Boek een gesprek
+          Book a call
           <Arrow size={14} />
         </a>
       </div>

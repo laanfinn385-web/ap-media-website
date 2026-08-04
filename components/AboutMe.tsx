@@ -49,34 +49,34 @@ export default function AboutMe() {
               style={{ position: "absolute", left: 48, bottom: 48, padding: "10px 16px", borderRadius: 999, background: "rgba(252,251,250,0.96)", fontSize: 13, fontWeight: 500, color: "#141413", display: "inline-flex", alignItems: "center", gap: 10, boxShadow: "0 8px 24px rgba(0,0,0,0.12)" }}
             >
               <span style={{ width: 7, height: 7, borderRadius: "50%", background: SPARK, display: "inline-block" }} />
-              Finn — oprichter A&P Media
+              Finn — founder A&P Media
             </div>
           </div>
 
           {/* Copy */}
           <div className="about-content about-content-col" style={{ padding: "64px 56px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-            <Eyebrow color={PURPLE} dot={SPARK}>Over mij</Eyebrow>
+            <Eyebrow color={PURPLE} dot={SPARK}>About me</Eyebrow>
             <h2 style={{ fontSize: "clamp(32px, 4.4vw, 52px)", lineHeight: 1.05, letterSpacing: "-0.025em", fontWeight: 500, color: "#141413", margin: "20px 0 24px" }}>
-              Hoi, ik ben <span style={{ color: PURPLE }}>Finn</span>.
+              Hi, I'm <span style={{ color: PURPLE }}>Finn</span>.
             </h2>
             <p style={{ fontSize: 18, lineHeight: 1.55, fontWeight: 450, color: "#262627", margin: "0 0 16px" }}>
-              Ik ben Finn, 16 jaar en oprichter van A&amp;P Media. Ik begon op mijn vijftiende
-              met een techblog, werkte daar maanden aan zonder één euro te verdienen, en schreef
-              uiteindelijk voor een Amerikaans techbedrijf. Daarna bouwde ik websites voor
-              personal trainers, belde honderden bedrijven op voordat ik mijn eerste klant
-              landde, en besloot opnieuw te pivotten toen ik zag waar de markt naartoe ging.
-              Niet omdat het makkelijk was — maar omdat ik nooit stop totdat het werkt.
+              I'm Finn, 16 years old and founder of A&amp;P Media. I started a tech blog
+              at fifteen, worked on it for months without earning a single euro, and
+              eventually wrote for an American tech company. After that I built websites for
+              personal trainers, called hundreds of businesses before landing my first client,
+              and decided to pivot again once I saw where the market was heading.
+              Not because it was easy — but because I never stop until it works.
             </p>
             <p style={{ fontSize: 18, lineHeight: 1.55, fontWeight: 450, color: "#262627", margin: "0 0 28px" }}>
-              Dat is ook hoe ik werk voor jou. Mijn eerste klant ging van 3 posts op zijn
-              profiel en geen idee waar te beginnen, naar zijn eerste klanten via Instagram in
-              de eerste paar weken. Ik weet wat het kost om iets op te bouwen, en ik geef alles
-              voor jouw resultaten. Dat is ook waarom ik een garantie aanbied die ik zelf moet
-              waarmaken — jij neemt geen enkel risico. Dat doe ik.
+              That's also how I work for you. My first client went from 3 posts on his
+              profile and no idea where to start, to his first clients via Instagram within
+              the first few weeks. I know what it costs to build something, and I give everything
+              for your results. That's also why I offer a guarantee I have to live up to myself —
+              you take zero risk. I do.
             </p>
 
             <div style={{ display: "flex", gap: 32, paddingTop: 24, borderTop: "1px solid #EEE8DF" }}>
-              {[{ v: "100%", l: "NL-only focus" }, { v: "1-op-1", l: "persoonlijk contact" }].map((s, i) => (
+              {[{ v: "100%", l: "NL-only focus" }, { v: "1-on-1", l: "personal contact" }].map((s, i) => (
                 <div key={i} className="about-stat">
                   <div style={{ fontSize: 28, fontWeight: 500, letterSpacing: "-0.02em", color: PURPLE, lineHeight: 1 }}>{s.v}</div>
                   <div style={{ fontSize: 12, color: "#696969", marginTop: 6, letterSpacing: "0.04em", textTransform: "uppercase" }}>{s.l}</div>

@@ -41,16 +41,16 @@ export default function FinalCTA() {
         </svg>
 
         <div className="fcta-content" style={{ position: "relative" }}>
-          <Eyebrow center color="#F3F0EE" dot={SPARK}>Boek je gesprek</Eyebrow>
+          <Eyebrow center color="#F3F0EE" dot={SPARK}>Book your call</Eyebrow>
 
           <h2 style={{ fontSize: "clamp(36px, 6vw, 80px)", lineHeight: 0.98, letterSpacing: "-0.035em", fontWeight: 500, color: "#F3F0EE", margin: "24px auto 28px", maxWidth: 880 }}>
-            Boek een gratis
+            Book a free
             <br />
-            <span style={{ color: SPARK }}>kennismakingsgesprek.</span>
+            <span style={{ color: SPARK }}>introductory call.</span>
           </h2>
 
           <p style={{ fontSize: 19, lineHeight: 1.5, fontWeight: 450, color: "rgba(243,240,238,0.85)", margin: "0 auto 40px", maxWidth: 580 }}>
-            Geen verplichtingen. Geen verkooppraatje. Ik kijk met jou of het een match is.
+            No obligations. No sales pitch. I'll look with you at whether it's a match.
           </p>
 
           <div style={{ display: "flex", justifyContent: "center", marginBottom: 32 }}>
@@ -64,15 +64,15 @@ export default function FinalCTA() {
               onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-3px)")}
               onMouseLeave={(e) => (e.currentTarget.style.transform = "none")}
             >
-              Plan je gesprek
+              Plan your call
               <Arrow size={20} />
             </a>
           </div>
 
           <div style={{ display: "inline-flex", gap: 24, flexWrap: "wrap", justifyContent: "center", fontSize: 13, color: "rgba(243,240,238,0.7)" }}>
-            <span>✓ Boek meteen een tijd</span>
-            <span>✓ 30 minuten, online</span>
-            <span>✓ Nederland-only</span>
+            <span>✓ Book a time instantly</span>
+            <span>✓ 30 minutes, online</span>
+            <span>✓ Netherlands-only</span>
           </div>
         </div>
       </div>

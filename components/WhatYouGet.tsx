@@ -13,18 +13,18 @@ const PURPLE = "#3B0F66";
 const SPARK = "#F37338";
 
 const items = [
-  "Volledig beheerd content systeem — dagelijkse posts op alle platforms",
-  "Ik edit al je content voor je",
-  "AI-chatbot specifiek voor jouw business",
-  "Volledig beheerde email flow",
-  "Bi-weekly persoonlijke feedbackcalls",
-  "Performance dashboard — altijd inzicht in je groei",
+  "Fully managed content system — daily posts on every platform",
+  "I edit all your content for you",
+  "AI chatbot built specifically for your business",
+  "Fully managed email flow",
+  "Bi-weekly personal feedback calls",
+  "Performance dashboard — always insight into your growth",
 ];
 
 const bonuses = [
-  { n: "Bonus 1", h: "Het Startpakket", body: "Professionele mic + light, aan huis bezorgd.", value: "€200" },
-  { n: "Bonus 2", h: "De Content Vault", body: "Backupcontent voor drukke weken en vakanties.", value: "€100" },
-  { n: "Bonus 3", h: "Trainingsbijeenkomst", body: "Live sessie + opgenomen video's.", value: "€250" },
+  { n: "Bonus 1", h: "The Starter Kit", body: "Professional mic + light, delivered to your door.", value: "€200" },
+  { n: "Bonus 2", h: "The Content Vault", body: "Backup content for busy weeks and holidays.", value: "€100" },
+  { n: "Bonus 3", h: "Training Session", body: "Live session + recorded videos.", value: "€250" },
 ];
 
 export default function WhatYouGet() {
@@ -44,16 +44,16 @@ export default function WhatYouGet() {
     <section ref={sectionRef} style={{ padding: "80px 32px 80px" }}>
       <div style={{ maxWidth: 1180, margin: "0 auto" }}>
         <div className="wyg-header" style={{ textAlign: "center", marginBottom: 56 }}>
-          <Eyebrow center color={PURPLE} dot={SPARK}>Wat je krijgt</Eyebrow>
+          <Eyebrow center color={PURPLE} dot={SPARK}>What you get</Eyebrow>
           <h2 style={{ fontSize: "clamp(32px, 4.4vw, 52px)", lineHeight: 1.05, letterSpacing: "-0.025em", fontWeight: 500, color: "#141413", margin: "20px 0 0" }}>
-            Volle Agenda Methode <span style={{ color: PURPLE }}>inclusief:</span>
+            Full Schedule Method <span style={{ color: PURPLE }}>includes:</span>
           </h2>
         </div>
 
         <div className="wyg-grid" style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: 32, alignItems: "start" }}>
           {/* Deliverables */}
           <div className="wyg-deliverables-card" style={{ background: "#FCFBFA", borderRadius: 32, padding: 40, boxShadow: "0 4px 24px rgba(0,0,0,0.04)" }}>
-            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#696969", marginBottom: 20 }}>● HOOFDPAKKET</div>
+            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#696969", marginBottom: 20 }}>● MAIN PACKAGE</div>
             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 16 }}>
               {items.map((it, i) => (
                 <li key={i} className="wyg-deliverable" style={{ display: "flex", alignItems: "flex-start", gap: 14, fontSize: 16, lineHeight: 1.4, color: "#141413" }}>

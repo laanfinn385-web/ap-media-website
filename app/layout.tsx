@@ -10,9 +10,9 @@ const sofiaSans = Sofia_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "A&P Media — Volle Agenda Methode",
+  title: "A&P Media — Full Schedule Method",
   description:
-    "Het volledig beheerde groeisysteem voor online fitness coaches in Nederland. 10 intakegesprekken in 60 dagen — of ik werk gratis door.",
+    "The fully managed growth system for online fitness coaches in the Netherlands. 10 intake calls in 60 days — or I keep working for free.",
 };
 
 export default function RootLayout({
@@ -21,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="nl" className={`${sofiaSans.variable}`}>
+    <html lang="en" className={`${sofiaSans.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );

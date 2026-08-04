@@ -19,11 +19,11 @@ const LIFTED = "#FCFBFA";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const benefits = [
-  "De 3 contenttypes die direct intakes genereren",
-  "De 7 virale hoekformules die altijd werken",
-  "Scriptstructuren + de volgorde van een goede reel",
-  "Hoe je viral outlier hooks vindt in jouw niche",
-  "Het tweefasen-groeimodel voor Instagram",
+  "The 3 content types that generate intakes directly",
+  "The 7 viral hook formulas that always work",
+  "Script structures + the order of a good reel",
+  "How to find viral outlier hooks in your niche",
+  "The two-phase growth model for Instagram",
 ];
 
 // ── Nav (standalone, no scroll state needed) ──────────────────────────────────
@@ -65,7 +65,7 @@ function Nav() {
           onMouseEnter={(e) => (e.currentTarget.style.background = PURPLE_DEEP)}
           onMouseLeave={(e) => (e.currentTarget.style.background = PURPLE)}
         >
-          Boek een gesprek <Arrow size={13} />
+          Book a call <Arrow size={13} />
         </a>
       </div>
     </div>
@@ -83,7 +83,7 @@ function LeadForm() {
     setErrorMsg("");
 
     if (!EMAIL_RE.test(email.trim())) {
-      setErrorMsg("Vul een geldig e-mailadres in.");
+      setErrorMsg("Enter a valid email address.");
       return;
     }
 
@@ -98,7 +98,7 @@ function LeadForm() {
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        throw new Error(data.error ?? "Er ging iets mis.");
+        throw new Error(data.error ?? "Something went wrong.");
       }
 
       // Trigger browser download from the streamed PDF
@@ -114,7 +114,7 @@ function LeadForm() {
 
       setStatus("success");
     } catch (err: unknown) {
-      setErrorMsg(err instanceof Error ? err.message : "Er ging iets mis.");
+      setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
       setStatus("error");
     }
   }
@@ -129,10 +129,10 @@ function LeadForm() {
           </svg>
         </div>
         <h3 style={{ fontSize: 26, fontWeight: 500, letterSpacing: "-0.02em", color: INK, margin: "0 0 12px" }}>
-          De gids staat klaar!
+          The guide is ready!
         </h3>
         <p style={{ fontSize: 16, color: "#555", lineHeight: 1.55, margin: "0 0 28px" }}>
-          Je download is automatisch gestart. Check ook je downloads-map als je het bestand niet direct ziet.
+          Your download has started automatically. Check your downloads folder if you don't see the file right away.
         </p>
         <a
           href="https://cal.com/finn-ap-media/groeigesprek"
@@ -140,7 +140,7 @@ function LeadForm() {
           rel="noopener noreferrer"
           style={{ display: "inline-flex", alignItems: "center", gap: 8, background: PURPLE, color: CANVAS, borderRadius: 20, padding: "14px 28px", fontFamily: "inherit", fontWeight: 500, fontSize: 15, textDecoration: "none" }}
         >
-          Boek ook een gratis gesprek <Arrow size={14} />
+          Also book a free call <Arrow size={14} />
         </a>
       </div>
     );
@@ -159,20 +159,20 @@ function LeadForm() {
           </svg>
         </div>
         <div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: PURPLE, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 2 }}>Gratis PDF</div>
-          <div style={{ fontSize: 15, fontWeight: 500, color: INK, lineHeight: 1.3 }}>Volle Agenda Content Gids</div>
-          <div style={{ fontSize: 12, color: "#696969", marginTop: 2 }}>Het exacte systeem · direct downloadbaar</div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: PURPLE, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 2 }}>Free PDF</div>
+          <div style={{ fontSize: 15, fontWeight: 500, color: INK, lineHeight: 1.3 }}>Full Schedule Content Guide</div>
+          <div style={{ fontSize: 12, color: "#696969", marginTop: 2 }}>The exact system · instantly downloadable</div>
         </div>
       </div>
 
       <label style={{ display: "block", fontSize: 13, fontWeight: 700, color: "#696969", letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 8 }}>
-        Jouw e-mailadres
+        Your email address
       </label>
       <input
         type="email"
         value={email}
         onChange={(e) => { setEmail(e.target.value); if (errorMsg) setErrorMsg(""); }}
-        placeholder="naam@voorbeeld.nl"
+        placeholder="name@example.com"
         autoComplete="email"
         style={{
           width: "100%",
@@ -226,18 +226,18 @@ function LeadForm() {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" style={{ animation: "spin 1s linear infinite" }}>
               <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
             </svg>
-            Bezig...
+            Processing...
           </>
         ) : (
           <>
-            Download gratis gids
+            Download free guide
             <Arrow size={16} />
           </>
         )}
       </button>
 
       <p style={{ fontSize: 12, color: "#888", textAlign: "center", margin: "16px 0 0", lineHeight: 1.5 }}>
-        Geen spam. Alleen waardevolle content voor coaches. Uitschrijven kan altijd.
+        No spam. Only valuable content for coaches. Unsubscribe anytime.
       </p>
 
       <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
@@ -274,22 +274,22 @@ export default function GratisGids() {
         {/* Left — copy */}
         <div>
           <div className="lm-eyebrow">
-            <Eyebrow color={PURPLE} dot={SPARK}>Gratis download</Eyebrow>
+            <Eyebrow color={PURPLE} dot={SPARK}>Free download</Eyebrow>
           </div>
 
           <h1
             className="lm-h1"
             style={{ fontSize: "clamp(36px, 5vw, 60px)", lineHeight: 1.02, letterSpacing: "-0.03em", fontWeight: 500, color: INK, margin: "20px 0 24px" }}
           >
-            Het systeem dat fitness coaches dagelijks laat posten én{" "}
-            <span style={{ color: PURPLE }}>intakes boekt.</span>
+            The system that gets fitness coaches posting daily and{" "}
+            <span style={{ color: PURPLE }}>booking intakes.</span>
           </h1>
 
           <p
             className="lm-body"
             style={{ fontSize: 18, lineHeight: 1.6, fontWeight: 450, color: "#262627", margin: "0 0 32px", maxWidth: 460 }}
           >
-            De Volle Agenda Content Gids geeft je het exacte systeem om consistente content te maken die volgers omzet in intakegesprekken.
+            The Full Schedule Content Guide gives you the exact system to create consistent content that turns followers into intake calls.
           </p>
 
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
@@ -308,7 +308,7 @@ export default function GratisGids() {
           {/* social proof strip */}
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 40, padding: "14px 20px", background: LIFTED, borderRadius: 14, boxShadow: "0 4px 16px rgba(0,0,0,0.04)", width: "fit-content" }}>
             <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#22a06b", boxShadow: "0 0 0 3px #22a06b22", display: "inline-block", flexShrink: 0 }} />
-            <span style={{ fontSize: 13, fontWeight: 500, color: "#555" }}>100% gratis — geen creditcard nodig</span>
+            <span style={{ fontSize: 13, fontWeight: 500, color: "#555" }}>100% free — no credit card needed</span>
           </div>
         </div>
 
@@ -326,7 +326,7 @@ export default function GratisGids() {
           </div>
           <div style={{ display: "flex", gap: 20, fontSize: 13, color: "rgba(243,240,238,0.6)", flexWrap: "wrap" }}>
             <a href="/privacy" style={{ color: "inherit", textDecoration: "none" }}>Privacy</a>
-            <a href="/algemene-voorwaarden" style={{ color: "inherit", textDecoration: "none" }}>Algemene voorwaarden</a>
+            <a href="/algemene-voorwaarden" style={{ color: "inherit", textDecoration: "none" }}>Terms and conditions</a>
             <span>© 2026 A&amp;P Media</span>
           </div>
         </div>
