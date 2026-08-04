@@ -76,7 +76,7 @@ export default function AboutMe() {
             </p>
 
             <div style={{ display: "flex", gap: 32, paddingTop: 24, borderTop: "1px solid #EEE8DF" }}>
-              {[{ v: "100%", l: "NL-only focus" }, { v: "1-on-1", l: "personal contact" }].map((s, i) => (
+              {[{ v: "1-on-1", l: "personal contact" }].map((s, i) => (
                 <div key={i} className="about-stat">
                   <div style={{ fontSize: 28, fontWeight: 500, letterSpacing: "-0.02em", color: PURPLE, lineHeight: 1 }}>{s.v}</div>
                   <div style={{ fontSize: 12, color: "#696969", marginTop: 6, letterSpacing: "0.04em", textTransform: "uppercase" }}>{s.l}</div>

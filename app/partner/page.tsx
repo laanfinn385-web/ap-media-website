@@ -452,7 +452,6 @@ export default function PartnerPage() {
               <div style={{ display: "flex", gap: 32, paddingTop: 24, borderTop: "1px solid #EEE8DF" }}>
                 {[
                   { v: "60 days", l: "from 0 to first clients" },
-                  { v: "100%", l: "NL fitness coaches" },
                 ].map((s, i) => (
                   <div key={i} className="about-stat">
                     <div style={{ fontSize: 26, fontWeight: 500, letterSpacing: "-0.02em", color: PURPLE, lineHeight: 1 }}>{s.v}</div>

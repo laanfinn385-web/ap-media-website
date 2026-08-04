@@ -72,7 +72,6 @@ export default function FinalCTA() {
           <div style={{ display: "inline-flex", gap: 24, flexWrap: "wrap", justifyContent: "center", fontSize: 13, color: "rgba(243,240,238,0.7)" }}>
             <span>✓ Book a time instantly</span>
             <span>✓ 30 minutes, online</span>
-            <span>✓ Netherlands-only</span>
           </div>
         </div>
       </div>

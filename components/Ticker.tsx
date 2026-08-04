@@ -4,7 +4,6 @@ const PURPLE = "#3B0F66";
 const items = [
   "Zero ad spend",
   "Fully managed",
-  "NL-only",
   "≤4 spots monthly",
   "Guarantee or I work for free",
 ];
