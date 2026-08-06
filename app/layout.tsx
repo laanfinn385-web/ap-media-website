@@ -12,7 +12,7 @@ const sofiaSans = Sofia_Sans({
 export const metadata: Metadata = {
   title: "A&P Media — Full Schedule Method",
   description:
-    "The fully managed growth system for online fitness coaches in the Netherlands. 10 intake calls in 60 days — or I keep working for free.",
+    "The fully managed growth system for online fitness coaches. 10 intake calls in 60 days — or I keep working for free.",
 };
 
 export default function RootLayout({

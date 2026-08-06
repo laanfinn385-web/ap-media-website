@@ -30,7 +30,7 @@ const faqItems = [
   },
   {
     q: "Who's the ideal lead?",
-    a: "An online fitness coach in the Netherlands who actively wants to grow via Instagram, but struggles with consistent content or turning followers into paying clients. Coaches who already have some followers but no system yet are an ideal match.",
+    a: "An online fitness coach who actively wants to grow via Instagram, but struggles with consistent content or turning followers into paying clients. Coaches who already have some followers but no system yet are an ideal match.",
   },
   {
     q: "Do you refer back as well?",
@@ -332,7 +332,7 @@ export default function PartnerPage() {
             className="hero-sub"
             style={{ fontSize: 20, lineHeight: 1.55, fontWeight: 450, color: "#555", margin: "0 auto 44px", maxWidth: 640 }}
           >
-            A&amp;P Media helps online fitness coaches in the Netherlands build a full calendar via Instagram — without cold outreach. Do you know coaches who want that too? Refer them and receive €500 for every coach who becomes a client.
+            A&amp;P Media helps online fitness coaches build a full calendar via Instagram — without cold outreach. Do you know coaches who want that too? Refer them and receive €500 for every coach who becomes a client.
           </p>
 
           <div className="hero-cta" style={{ display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap", marginBottom: 48 }}>
@@ -443,7 +443,7 @@ export default function PartnerPage() {
                 Proven results.<br /><span style={{ color: PURPLE }}>Real coaches.</span>
               </h2>
               <p style={{ fontSize: 17, lineHeight: 1.6, fontWeight: 450, color: "#262627", margin: "0 0 16px" }}>
-                I build content systems for online fitness coaches in the Netherlands. I handle everything: scripting, editing, posting and the strategy behind it. Coaches only have to film.
+                I build content systems for online fitness coaches. I handle everything: scripting, editing, posting and the strategy behind it. Coaches only have to film.
               </p>
               <p style={{ fontSize: 17, lineHeight: 1.6, fontWeight: 450, color: "#262627", margin: "0 0 24px" }}>
                 My collaboration with Energize Gym shows what's possible: Ben Veldhuis — owner — wrote to me: <em style={{ color: INK, fontStyle: "normal", fontWeight: 500 }}>"With his fast and skilled approach, he managed to deliver a great result."</em> One of my coaches went from 0 posts on his profile to his first paying clients within the first few weeks.

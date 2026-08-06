@@ -53,7 +53,7 @@ export default function Footer() {
 
         <div style={{ paddingTop: 24, borderTop: "1px solid rgba(243,240,238,0.15)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16, fontSize: 12, color: "rgba(243,240,238,0.5)" }}>
           <div>© 2026 A&amp;P Media — Articulate Words, Purposeful Impact.</div>
-          <div>Made for coaches in the Netherlands.</div>
+          <div>Made for online fitness coaches.</div>
         </div>
       </div>
     </footer>
