@@ -60,7 +60,7 @@ export default function AboutMe() {
               Hi, I'm <span style={{ color: PURPLE }}>Finn</span>.
             </h2>
             <p style={{ fontSize: 18, lineHeight: 1.55, fontWeight: 450, color: "#262627", margin: "0 0 16px" }}>
-              I'm Finn, 16 years old and founder of A&amp;P Media. I started a tech blog
+              I'm Finn, 17 years old and founder of A&amp;P Media. I started a tech blog
               at fifteen, worked on it for months without earning a single euro, and
               eventually wrote for an American tech company. After that I built websites for
               personal trainers, called hundreds of businesses before landing my first client,
