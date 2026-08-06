@@ -54,7 +54,7 @@ export default function PainSection() {
               time for — and honestly, weren't trained for either.
             </p>
             <p style={{ fontSize: 18, lineHeight: 1.55, fontWeight: 500, color: "#141413", margin: 0, maxWidth: 480 }}>
-              That's exactly what I was built for.
+              That's exactly what this system was built for.
             </p>
           </div>
         </div>

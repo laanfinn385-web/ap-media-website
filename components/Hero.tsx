@@ -103,8 +103,8 @@ export default function Hero() {
             maxWidth: 720,
           }}
         >
-          The fully managed growth system for online fitness coaches in
-          the Netherlands. I post the content, follow up on leads, and book
+          The fully managed growth system for online fitness coaches.
+          I post the content, follow up on leads, and book
           intakes straight into your calendar.
         </p>
 
