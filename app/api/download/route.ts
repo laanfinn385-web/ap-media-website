@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Stream the PDF back so the browser can save it
-  const pdfPath = join(process.cwd(), "public", "downloads", "Volle_Agenda_Content_Gids.pdf");
+  const pdfPath = join(process.cwd(), "public", "downloads", "Full_Calendar_Content_Guide.pdf");
   const pdfBuffer = readFileSync(pdfPath);
 
   console.log("[api/download] sending PDF, size:", pdfBuffer.byteLength);
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
     status: 200,
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": 'attachment; filename="Volle_Agenda_Content_Gids.pdf"',
+      "Content-Disposition": 'attachment; filename="Full_Calendar_Content_Guide.pdf"',
       "Content-Length": pdfBuffer.byteLength.toString(),
     },
   });

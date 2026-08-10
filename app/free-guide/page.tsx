@@ -19,8 +19,10 @@ const LIFTED = "#FCFBFA";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const benefits = [
-  "The 3 content types that generate intakes directly",
+  "The 3 content types that generate intakes",
+  "Which content to post when — by follower count",
   "The 7 viral hook formulas that always work",
+  "How to build a hook stack that stops the scroll",
   "Script structures + the order of a good reel",
   "How to find viral outlier hooks in your niche",
   "The two-phase growth model for Instagram",
@@ -106,7 +108,7 @@ function LeadForm() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Volle_Agenda_Content_Gids.pdf";
+      a.download = "Full_Calendar_Content_Guide.pdf";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -160,7 +162,7 @@ function LeadForm() {
         </div>
         <div>
           <div style={{ fontSize: 13, fontWeight: 700, color: PURPLE, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 2 }}>Free PDF</div>
-          <div style={{ fontSize: 15, fontWeight: 500, color: INK, lineHeight: 1.3 }}>Full Schedule Content Guide</div>
+          <div style={{ fontSize: 15, fontWeight: 500, color: INK, lineHeight: 1.3 }}>The Full Calendar Content Guide</div>
           <div style={{ fontSize: 12, color: "#696969", marginTop: 2 }}>The exact system · instantly downloadable</div>
         </div>
       </div>
@@ -246,7 +248,7 @@ function LeadForm() {
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
-export default function GratisGids() {
+export default function FreeGuide() {
   const pageRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -289,7 +291,7 @@ export default function GratisGids() {
             className="lm-body"
             style={{ fontSize: 18, lineHeight: 1.6, fontWeight: 450, color: "#262627", margin: "0 0 32px", maxWidth: 460 }}
           >
-            The Full Schedule Content Guide gives you the exact system to create consistent content that turns followers into intake calls.
+            The Full Calendar Content Guide gives you the exact system fitness coaches use to post daily and book intake calls.
           </p>
 
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
