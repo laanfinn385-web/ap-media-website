@@ -27,7 +27,7 @@ export default function HowItWorks() {
             Three simple <span style={{ color: SPARK }}>steps.</span>
           </h2>
         </Reveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(290px,1fr))", gap: 24 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(290px,100%),1fr))", gap: 24 }}>
           {steps.map((s, i) => (
             <Reveal key={i} delay={i * 130}>
               <div

@@ -17,7 +17,7 @@ const gain = [
 
 function Contrast() {
   return (
-    <div style={{ maxWidth: "min(1500px,93vw)", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(330px,1fr))", gap: 26 }}>
+    <div style={{ maxWidth: "min(1500px,93vw)", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(330px,100%),1fr))", gap: 26 }}>
       <Reveal>
         <div style={{ padding: "46px 42px", borderRadius: 30, border: `1px solid ${HAIR}`, background: "#FCFBFA", height: "100%" }}>
           <div style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: WHISPER, marginBottom: 26 }}>Without a system</div>

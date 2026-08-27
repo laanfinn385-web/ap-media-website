@@ -27,7 +27,7 @@ export default function WhoIsThisFor() {
             Built for <span style={{ color: SPARK }}>online coaches.</span>
           </h2>
         </Reveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 24 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(300px,100%),1fr))", gap: 24 }}>
           {who.map((w, i) => (
             <Reveal key={i} delay={i * 120}>
               <div

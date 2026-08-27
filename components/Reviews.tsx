@@ -26,7 +26,7 @@ export default function Reviews() {
             Results from <span style={{ color: SPARK }}>real coaches.</span>
           </h2>
         </Reveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(330px,1fr))", gap: 24 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(330px,100%),1fr))", gap: 24 }}>
           {reviews.map((r, i) => (
             <Reveal key={i} delay={i * 130}>
               <article

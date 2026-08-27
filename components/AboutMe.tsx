@@ -5,7 +5,7 @@ import { INK, SPARK, MUTE, WHISPER, HAIR } from "./homepage-v2/tokens";
 export default function AboutMe() {
   return (
     <section style={{ position: "relative", padding: "0 32px 130px", overflow: "hidden" }}>
-      <div style={{ position: "relative", zIndex: 2, maxWidth: "min(1360px,90vw)", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 60, alignItems: "center" }}>
+      <div style={{ position: "relative", zIndex: 2, maxWidth: "min(1360px,90vw)", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(280px,100%),1fr))", gap: 60, alignItems: "center" }}>
         <Reveal>
           <div style={{ position: "relative", borderRadius: 30, overflow: "hidden", border: `1px solid ${HAIR}`, boxShadow: "0 24px 48px rgba(0,0,0,0.1)", aspectRatio: "411 / 380" }}>
             <Image src="/assets/finn-portrait-v2.jpg" alt="Finn — A&P Media" fill sizes="(max-width: 700px) 90vw, 500px" style={{ objectFit: "cover" }} />

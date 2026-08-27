@@ -165,4 +165,10 @@ body {
     align-items: flex-start !important;
     gap: 16px !important;
   }
+
+  /* ── What You Get ── */
+  .wyg-block {
+    padding: 28px 24px !important;
+    gap: 28px !important;
+  }
 }

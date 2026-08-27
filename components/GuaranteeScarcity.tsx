@@ -9,7 +9,7 @@ const TOTAL_SPOTS = 4;
 export default function GuaranteeScarcity() {
   return (
     <section style={{ padding: "0 32px 130px" }}>
-      <div style={{ maxWidth: "min(1500px,93vw)", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(320px,1fr))", gap: 24 }}>
+      <div style={{ maxWidth: "min(1500px,93vw)", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(320px,100%),1fr))", gap: 24 }}>
         <Reveal>
           <div style={{ padding: "48px 42px", borderRadius: 30, border: "1px solid rgba(255,49,49,0.26)", background: "linear-gradient(168deg,rgba(255,49,49,0.14),rgba(255,49,49,0.03))", height: "100%" }}>
             <Eyebrow color={INK} dot={SPARK}>My guarantee</Eyebrow>

@@ -12,7 +12,7 @@ const items = [
 export default function PainSection() {
   return (
     <section style={{ position: "relative", padding: "0 32px 130px" }}>
-      <div style={{ maxWidth: "min(1500px,93vw)", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(330px,1fr))", gap: 60, alignItems: "center" }}>
+      <div style={{ maxWidth: "min(1500px,93vw)", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(330px,100%),1fr))", gap: 60, alignItems: "center" }}>
         <Reveal>
           <h2
             style={{

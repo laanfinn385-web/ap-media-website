@@ -64,7 +64,7 @@ export default function WhatYouGet() {
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
           {blocks.map((b, i) => (
             <Reveal key={i} delay={60}>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(320px,1fr))", gap: 56, alignItems: "center", padding: "52px 56px", borderRadius: 34, border: `1px solid ${LIGHT_HAIR}`, background: "rgba(243,240,238,0.045)" }}>
+              <div className="wyg-block" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(320px,100%),1fr))", gap: 56, alignItems: "center", padding: "52px 56px", borderRadius: 34, border: `1px solid ${LIGHT_HAIR}`, background: "rgba(243,240,238,0.045)" }}>
                 <div style={{ order: i % 2 ? 2 : 1 }}>
                   <h3 style={{ fontSize: "clamp(27px,2.6vw,38px)", color: CREAM_LIGHT, lineHeight: 1.06, margin: 0, fontFamily: "var(--font-archivo-black), 'Sofia Sans', Arial, sans-serif", fontWeight: 400, letterSpacing: "-0.035em" }}>{b.t}</h3>
                   <p style={{ fontSize: 18, fontStyle: "italic", color: SPARK, margin: "18px 0 26px" }}>{b.s}</p>
