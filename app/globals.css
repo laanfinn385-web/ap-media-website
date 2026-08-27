@@ -120,6 +120,21 @@ body {
 .hero-copy { max-width: 620px; }
 @media (min-width: 841px) { .hero-copy { max-width: min(680px, calc(100vw - 42vw - 90px)); } }
 
+/* mobile hero — horizontal drifting reel strip, replaces the desktop side panel */
+.hero-mobile-strip {
+  display: none;
+  overflow: hidden;
+  margin: 36px -32px 0;
+  padding: 0 32px;
+  -webkit-mask-image: linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+  mask-image: linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+}
+.hstrip-track { display: flex; gap: 14px; width: max-content; animation: ticker-scroll 34s linear infinite; will-change: transform; }
+.hstrip-card { flex: 0 0 auto; width: 112px; height: 150px; border-radius: 18px; overflow: hidden; background: #0A0A0C; box-shadow: 0 10px 24px rgba(20,20,19,.16); }
+.hstrip-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 840px) { .hero-mobile-strip { display: block; } }
+@media (max-width: 768px) { .hero-mobile-strip { margin-left: -16px; margin-right: -16px; padding: 0 16px; } }
+
 /* =========================================================
    RESPONSIVE — Mobile (max-width: 768px)
    ========================================================= */

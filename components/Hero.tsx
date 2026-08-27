@@ -2,6 +2,7 @@
 
 import Arrow from "./shared/Arrow";
 import VideoWall from "./homepage-v2/VideoWall";
+import MobileReelStrip from "./homepage-v2/MobileReelStrip";
 import { INK, SPARK, MUTE, HAIR, CAL } from "./homepage-v2/tokens";
 
 export default function Hero() {
@@ -111,6 +112,8 @@ export default function Hero() {
               <Arrow size={19} />
             </a>
           </div>
+
+          <MobileReelStrip />
         </div>
       </div>
     </section>
