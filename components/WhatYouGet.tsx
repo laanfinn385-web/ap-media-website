@@ -1,84 +1,90 @@
-"use client";
+import Image from "next/image";
+import Reveal from "./homepage-v2/Reveal";
+import Tick from "./shared/Tick";
+import { SPARK, CREAM_LIGHT } from "./homepage-v2/tokens";
 
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import Eyebrow from "./shared/Eyebrow";
-import Check from "./shared/Check";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const PURPLE = "#3B0F66";
-const SPARK = "#F37338";
-
-const items = [
-  "Fully managed content system — daily posts on every platform",
-  "I edit all your content for you",
-  "AI chatbot built specifically for your business",
-  "Fully managed email flow",
-  "Bi-weekly personal feedback calls",
-  "Performance dashboard — always insight into your growth",
+const blocks = [
+  {
+    t: "10 guaranteed intake calls in 60 days",
+    s: "Or I keep working for free until it happens.",
+    p: ["A written guarantee, not a promise in a sales call", "Content built to book calls, not to collect likes", "I carry the risk so you can judge me on results"],
+    img: "/assets/wyg/wyg-calls.webp",
+  },
+  {
+    t: "5 Reels per week, fully handled",
+    s: "You just film. I do the rest.",
+    p: ["Concept, script and hook written before you record", "Editing, captions and on-screen text in your own style", "Posting handled for you, 5 days per week"],
+    img: "/assets/wyg/wyg-reels.webp",
+  },
+  {
+    t: "I manage your inbox for you",
+    s: "Leads get answered and booked without you lifting a finger.",
+    p: ["Every DM followed up, not left to rot", "I turn qualified followers into booked calls", "You only show up once the call is in your calendar"],
+    img: "/assets/wyg/wyg-inbox.webp",
+  },
+  {
+    t: "A live dashboard on your content",
+    s: "No guessing — just numbers.",
+    p: ["See exactly what every post is doing", "Track views, followers and booked calls in one place", "Updated live, so you always know where you stand"],
+    img: "/assets/wyg/wyg-dashboard.webp",
+  },
+  {
+    t: "Personal video feedback every two weeks",
+    s: "So every video you post is better than the last.",
+    p: ["A live review of our content, not generic tips", "Concrete fixes on how to present our video's better", "Every cycle compounds — you get better on camera"],
+    img: "/assets/wyg/wyg-feedback.webp",
+  },
 ];
 
-const bonuses = [
-  { n: "Bonus 1", h: "The Starter Kit", body: "Professional mic + light, delivered to your door.", value: "€200" },
-  { n: "Bonus 2", h: "The Content Vault", body: "Backup content for busy weeks and holidays.", value: "€100" },
-  { n: "Bonus 3", h: "Training Session", body: "Live session + recorded videos.", value: "€250" },
-];
+const LIGHT = "rgba(243,240,238,0.7)";
+const LIGHT_HAIR = "rgba(243,240,238,0.16)";
 
 export default function WhatYouGet() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const st = { trigger: sectionRef.current!, start: "top 75%", toggleActions: "play none none none" };
-      gsap.from(".wyg-header", { y: 30, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: st });
-      gsap.from(".wyg-deliverable", { y: 20, opacity: 0, duration: 0.5, stagger: 0.1, ease: "power2.out", scrollTrigger: { ...st, start: "top 65%" } });
-      gsap.from(".wyg-bonus", { x: 40, opacity: 0, duration: 0.6, stagger: 0.12, ease: "power2.out", scrollTrigger: { ...st, start: "top 65%" } });
-    },
-    { scope: sectionRef }
-  );
-
   return (
-    <section ref={sectionRef} style={{ padding: "80px 32px 80px" }}>
-      <div style={{ maxWidth: 1180, margin: "0 auto" }}>
-        <div className="wyg-header" style={{ textAlign: "center", marginBottom: 56 }}>
-          <Eyebrow center color={PURPLE} dot={SPARK}>What you get</Eyebrow>
-          <h2 style={{ fontSize: "clamp(32px, 4.4vw, 52px)", lineHeight: 1.05, letterSpacing: "-0.025em", fontWeight: 500, color: "#141413", margin: "20px 0 0" }}>
-            Full Schedule Method <span style={{ color: PURPLE }}>includes:</span>
+    <section style={{ position: "relative", padding: "100px 32px 160px", margin: "0 0 130px", background: "#141413", color: CREAM_LIGHT, overflow: "hidden" }}>
+      <div style={{ position: "relative", zIndex: 2, maxWidth: "min(1560px,93vw)", margin: "0 auto" }}>
+        <Reveal style={{ textAlign: "center", maxWidth: 820, margin: "0 auto 78px" }}>
+          <h2
+            style={{
+              fontFamily: "var(--font-archivo-black), 'Sofia Sans', Arial, sans-serif",
+              fontWeight: 400,
+              letterSpacing: "-0.035em",
+              fontSize: "clamp(44px,6vw,84px)",
+              margin: "26px 0 26px",
+              color: CREAM_LIGHT,
+            }}
+          >
+            Everything in <span style={{ color: SPARK }}>one package.</span>
           </h2>
-        </div>
+          <p style={{ fontSize: 21, lineHeight: 1.55, color: LIGHT, maxWidth: 620, margin: "0 auto" }}>
+            No scattered freelancers, no tools you have to learn yourself. One person running your content from A to Z.
+          </p>
+        </Reveal>
 
-        <div className="wyg-grid" style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: 32, alignItems: "start" }}>
-          {/* Deliverables */}
-          <div className="wyg-deliverables-card" style={{ background: "#FCFBFA", borderRadius: 32, padding: 40, boxShadow: "0 4px 24px rgba(0,0,0,0.04)" }}>
-            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#696969", marginBottom: 20 }}>● MAIN PACKAGE</div>
-            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 16 }}>
-              {items.map((it, i) => (
-                <li key={i} className="wyg-deliverable" style={{ display: "flex", alignItems: "flex-start", gap: 14, fontSize: 16, lineHeight: 1.4, color: "#141413" }}>
-                  <Check size={14} bg={PURPLE} />
-                  <span>{it}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Bonuses */}
-          <div style={{ display: "grid", gap: 14 }}>
-            {bonuses.map((b, i) => (
-              <div key={i} className="wyg-bonus" style={{ background: i === 0 ? PURPLE : "#FCFBFA", color: i === 0 ? "#F3F0EE" : "#141413", borderRadius: 20, padding: "20px 22px", display: "flex", alignItems: "center", gap: 16, boxShadow: "0 4px 24px rgba(0,0,0,0.04)" }}>
-                <div style={{ width: 56, height: 56, borderRadius: 16, flexShrink: 0, background: i === 0 ? SPARK : `${PURPLE}11`, color: i === 0 ? "#141413" : PURPLE, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, letterSpacing: "0.04em", textAlign: "center", lineHeight: 1.2 }}>
-                  {b.n}
+        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+          {blocks.map((b, i) => (
+            <Reveal key={i} delay={60}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(320px,1fr))", gap: 56, alignItems: "center", padding: "52px 56px", borderRadius: 34, border: `1px solid ${LIGHT_HAIR}`, background: "rgba(243,240,238,0.045)" }}>
+                <div style={{ order: i % 2 ? 2 : 1 }}>
+                  <h3 style={{ fontSize: "clamp(27px,2.6vw,38px)", color: CREAM_LIGHT, lineHeight: 1.06, margin: 0, fontFamily: "var(--font-archivo-black), 'Sofia Sans', Arial, sans-serif", fontWeight: 400, letterSpacing: "-0.035em" }}>{b.t}</h3>
+                  <p style={{ fontSize: 18, fontStyle: "italic", color: SPARK, margin: "18px 0 26px" }}>{b.s}</p>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                    {b.p.map((t, j) => (
+                      <div key={j} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
+                        <span style={{ marginTop: 4, flexShrink: 0 }}>
+                          <Tick size={18} color={SPARK} />
+                        </span>
+                        <span style={{ fontSize: 17.5, lineHeight: 1.45, color: LIGHT }}>{t}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 17, fontWeight: 500, letterSpacing: "-0.01em", marginBottom: 2 }}>{b.h}</div>
-                  <div style={{ fontSize: 13, color: i === 0 ? "rgba(243,240,238,0.75)" : "#696969", lineHeight: 1.4 }}>{b.body}</div>
+                <div style={{ order: i % 2 ? 1 : 2, position: "relative", borderRadius: 22, overflow: "hidden", aspectRatio: "4 / 3" }}>
+                  <Image src={b.img} alt="" fill sizes="(max-width: 700px) 90vw, 500px" style={{ objectFit: "cover" }} />
                 </div>
-                <div style={{ fontSize: 14, fontWeight: 500, color: i === 0 ? SPARK : "#9A3A0A", flexShrink: 0 }}>+{b.value}</div>
               </div>
-            ))}
-          </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

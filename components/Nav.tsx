@@ -1,64 +1,50 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Arrow from "./shared/Arrow";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(useGSAP);
+import { INK, SPARK, HAIR, CAL } from "./homepage-v2/tokens";
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  const navRef = useRef<HTMLDivElement>(null);
+  const [solid, setSolid] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setSolid(window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useGSAP(() => {
-    gsap.from(navRef.current, {
-      y: -80,
-      opacity: 0,
-      duration: 0.9,
-      ease: "power3.out",
-      delay: 0.1,
-    });
-  }, { scope: navRef });
-
   return (
-    <div
+    <nav
       style={{
         position: "fixed",
-        top: 18,
-        left: "50%",
-        transform: "translateX(-50%)",
-        zIndex: 50,
-        width: "min(1240px, calc(100% - 24px))",
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 100,
+        padding: solid ? "18px 32px" : "0 32px",
         display: "flex",
         justifyContent: "center",
+        pointerEvents: "none",
+        transition: "padding 420ms cubic-bezier(0.16,1,0.3,1)",
       }}
     >
       <div
-        ref={navRef}
-        className="nav-pill"
         style={{
           width: "100%",
+          maxWidth: "min(1560px,93vw)",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: 24,
-          padding: "10px 14px 10px 20px",
-          background: scrolled ? "rgba(255,255,255,0.97)" : "rgba(255,255,255,0.85)",
-          backdropFilter: "blur(14px)",
-          WebkitBackdropFilter: "blur(14px)",
-          borderRadius: 999,
-          boxShadow: scrolled
-            ? "0 8px 32px 0 rgba(0,0,0,0.10)"
-            : "0 4px 24px 0 rgba(0,0,0,0.05)",
-          transition: "box-shadow 240ms cubic-bezier(0.4,0,0.2,1), background 240ms cubic-bezier(0.4,0,0.2,1)",
+          padding: solid ? "10px 14px 10px 22px" : "18px 4px",
+          borderRadius: solid ? 999 : 0,
+          pointerEvents: "auto",
+          background: solid ? "rgba(255,255,255,0.62)" : "transparent",
+          border: `1px solid ${solid ? HAIR : "transparent"}`,
+          backdropFilter: solid ? "blur(30px) saturate(1.6)" : "none",
+          WebkitBackdropFilter: solid ? "blur(30px) saturate(1.6)" : "none",
+          boxShadow: solid ? "0 8px 30px rgba(0,0,0,0.08)" : "none",
+          transition: "all 420ms cubic-bezier(0.16,1,0.3,1)",
         }}
       >
         <a href="/" style={{ display: "inline-flex", alignItems: "center", textDecoration: "none" }}>
@@ -67,41 +53,41 @@ export default function Nav() {
             alt="A&P Media"
             width={113}
             height={53}
-            style={{ height: 53, width: "auto", display: "block", objectFit: "contain" }}
+            style={{ height: solid ? 53 : 60, width: "auto", display: "block", objectFit: "contain", transition: "height 420ms cubic-bezier(0.16,1,0.3,1)" }}
             priority
           />
         </a>
 
         <a
-          href="https://cal.com/finn-ap-media/groeigesprek"
+          href={CAL}
           target="_blank"
           rel="noopener noreferrer"
-          className="nav-cta"
           style={{
             display: "inline-flex",
             alignItems: "center",
             gap: 8,
-            background: "#3B0F66",
+            background: INK,
             color: "#F3F0EE",
-            border: "1.5px solid #3B0F66",
-            borderRadius: 20,
-            padding: "12px 24px",
+            border: `1.5px solid ${INK}`,
+            borderRadius: 999,
+            padding: "13px 26px",
             fontFamily: "inherit",
-            fontWeight: 500,
+            fontWeight: 600,
             fontSize: 14,
-            letterSpacing: "-0.32px",
+            letterSpacing: "-0.01em",
+            textTransform: "uppercase",
             cursor: "pointer",
             textDecoration: "none",
-            transition: "background 240ms cubic-bezier(0.4,0,0.2,1)",
             whiteSpace: "nowrap",
+            transition: "background 240ms ease",
           }}
-          onMouseEnter={(e) => (e.currentTarget.style.background = "#2A0A4A")}
-          onMouseLeave={(e) => (e.currentTarget.style.background = "#3B0F66")}
+          onMouseEnter={(e) => (e.currentTarget.style.background = "#2A2A28")}
+          onMouseLeave={(e) => (e.currentTarget.style.background = INK)}
         >
           Book a call
-          <Arrow size={14} />
+          <Arrow size={15} color={SPARK} />
         </a>
       </div>
-    </div>
+    </nav>
   );
 }

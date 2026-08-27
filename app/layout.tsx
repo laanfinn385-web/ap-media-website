@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { Sofia_Sans } from "next/font/google";
+import { Sofia_Sans, Archivo_Black } from "next/font/google";
 import "./globals.css";
 
 const sofiaSans = Sofia_Sans({
   variable: "--font-sofia",
   subsets: ["latin"],
   weight: ["400", "500", "700"],
+  display: "swap",
+});
+
+const archivoBlack = Archivo_Black({
+  variable: "--font-archivo-black",
+  subsets: ["latin"],
+  weight: ["400"],
   display: "swap",
 });
 
@@ -21,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sofiaSans.variable}`}>
+    <html lang="en" className={`${sofiaSans.variable} ${archivoBlack.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );
