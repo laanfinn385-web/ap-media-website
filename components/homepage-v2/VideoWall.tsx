@@ -14,12 +14,9 @@ function WallCell({ reel, autoplay }: { reel: Reel; autoplay: boolean }) {
 }
 
 // Full-bleed video backdrop confined to the hero's right panel: 2 columns of
-// rounded cards drifting vertically, each column looping a 2-clip pair.
+// rounded cards drifting vertically, each column looping a 3-clip set.
 export default function VideoWall() {
-  const cols: [Reel, Reel][] = [
-    [HERO_LIVE[0], HERO_LIVE[1]],
-    [HERO_LIVE[2], HERO_LIVE[3]],
-  ];
+  const cols: Reel[][] = [HERO_LIVE.slice(0, 3), HERO_LIVE.slice(3, 6)];
   const wallRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(true);
 
@@ -54,10 +51,10 @@ export default function VideoWall() {
 
   return (
     <div className="wall wall-panel" ref={wallRef} aria-hidden="true">
-      {cols.map((pair, c) => (
+      {cols.map((set, c) => (
         <div key={c} className={"wall-col" + (c % 2 ? " rev" : "")}>
           <div className="wall-track">
-            {[...pair, ...pair, ...pair, ...pair].map((clip, i) => (
+            {[...set, ...set, ...set, ...set].map((clip, i) => (
               <div key={i} className="wall-card">
                 <div className="wall-media">
                   <WallCell reel={clip} autoplay={active} />

@@ -98,9 +98,9 @@ body {
 }
 .wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; padding: 0 18px; z-index: 0; }
 .wall-col { overflow: hidden; min-height: 0; contain: paint; }
-.wall-track { display: flex; flex-direction: column; gap: 0; animation: vscroll 60s linear infinite; will-change: transform; }
+.wall-track { display: flex; flex-direction: column; gap: 0; animation: vscroll 90s linear infinite; will-change: transform; }
 .wall-col.rev .wall-track { animation-direction: reverse; }
-.wall-col:nth-child(2) .wall-track { animation-duration: 70s; }
+.wall-col:nth-child(2) .wall-track { animation-duration: 105s; }
 .wall-card { position: relative; flex: 0 0 auto; padding-bottom: 20px; }
 .wall-media { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 9/16; background: #0A0A0C; box-shadow: 0 18px 40px rgba(20,20,19,.16); }
 .wall-media video { width: 100%; height: 100%; object-fit: cover; }
@@ -129,7 +129,7 @@ body {
   -webkit-mask-image: linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
   mask-image: linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
 }
-.hstrip-track { display: flex; gap: 14px; width: max-content; animation: ticker-scroll 34s linear infinite; will-change: transform; }
+.hstrip-track { display: flex; gap: 14px; width: max-content; animation: ticker-scroll 51s linear infinite; will-change: transform; }
 .hstrip-card { flex: 0 0 auto; width: 112px; height: 150px; border-radius: 18px; overflow: hidden; background: #0A0A0C; box-shadow: 0 10px 24px rgba(20,20,19,.16); }
 .hstrip-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 840px) { .hero-mobile-strip { display: block; } }

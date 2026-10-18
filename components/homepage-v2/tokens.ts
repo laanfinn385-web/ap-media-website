@@ -16,10 +16,13 @@ export interface Reel {
   handle: string;
 }
 
-// The 4 clips that actually render in the hero video wall (2 columns x 2 clips)
+// The 6 clips that actually render in the hero video wall (2 columns x 3 clips).
+// Ordered so clients alternate both down each column and across the mobile strip.
 export const HERO_LIVE: Reel[] = [
+  { src: "/assets/reels/melissa-1.mp4", poster: "/assets/reels/poster-melissa-1.jpg", handle: "melissa" },
   { src: "/assets/reels/umitperformance-1.mp4", poster: "/assets/reels/poster-umitperformance-1.jpg", handle: "umitperformance" },
+  { src: "/assets/reels/melissa-2.mp4", poster: "/assets/reels/poster-melissa-2.jpg", handle: "melissa" },
   { src: "/assets/reels/fitbyyoeri-1.mp4", poster: "/assets/reels/poster-fitbyyoeri-1.jpg", handle: "fitbyyoeri" },
+  { src: "/assets/reels/melissa-3.mp4", poster: "/assets/reels/poster-melissa-3.jpg", handle: "melissa" },
   { src: "/assets/reels/umitperformance-2.mp4", poster: "/assets/reels/poster-umitperformance-2.jpg", handle: "umitperformance" },
-  { src: "/assets/reels/fitbyyoeri-2.mp4", poster: "/assets/reels/poster-fitbyyoeri-2.jpg", handle: "fitbyyoeri" },
 ];
