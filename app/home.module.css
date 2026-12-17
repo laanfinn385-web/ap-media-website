@@ -3,7 +3,7 @@
 .page {
   background: #430074;
   color: #fff;
-  font-family: var(--font-sofia), "Sofia Sans", Arial, sans-serif;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   overflow-x: clip;
 }
 .container { width: min(1600px, 86%); margin: 0 auto; }
@@ -41,8 +41,10 @@
   color: #430074;
   border-radius: 999px;
   padding: 14px 22px;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 14px;
+  font-family: var(--font-archivo-black), "Archivo Black", Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
   transition: background 200ms ease;
@@ -58,9 +60,11 @@
   background: #ff3131;
   color: #fff;
   border-radius: 18px;
-  padding: 16px 28px;
-  font-size: 18px;
-  font-weight: 700;
+  padding: 17px 28px;
+  font-size: 16px;
+  font-family: var(--font-archivo-black), "Archivo Black", Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   text-decoration: none;
   transition: background 200ms ease;
 }
@@ -74,8 +78,10 @@
   color: #430074;
   border-radius: 999px;
   padding: 12px 22px;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 14px;
+  font-family: var(--font-archivo-black), "Archivo Black", Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   text-decoration: none;
   transition: background 200ms ease;
 }
@@ -334,12 +340,12 @@
   .navLogo img { height: 26px; }
   .navLong { display: none; }
   .navShort { display: inline; }
-  .navBtn { padding: 12px 18px; font-size: 14px; }
+  .navBtn { padding: 12px 16px; font-size: 13px; }
 
   .hero { padding: 48px 0 56px; }
   .gridCard { display: none; }
   .heroLead { font-size: 17px; margin: 28px 0 32px; }
-  .redBtn { font-size: 16px; padding: 15px 22px; }
+  .redBtn { font-size: 14px; padding: 16px 20px; }
   .proof { flex-direction: column; align-items: flex-start; gap: 14px; }
 
   .stats { grid-template-columns: 1fr 1fr; row-gap: 44px; padding: 52px 0; }
