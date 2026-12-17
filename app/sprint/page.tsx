@@ -60,7 +60,7 @@ export default function SprintPage() {
     <>
       <header className={s.header}>
         <Link href="/" aria-label="A&P Media home">
-          <Image src="/assets/logo-web.png" alt="A&P Media" width={170} height={80} className={s.logo} priority />
+          <Image src="/assets/sprint/logo-tight.png" alt="A&P Media" width={566} height={160} className={s.logo} priority />
         </Link>
       </header>
 

@@ -4,10 +4,10 @@
   background: #fff;
   display: flex;
   justify-content: center;
-  padding: 14px 24px;
+  padding: 18px 24px;
   border-bottom: 1px solid rgba(20, 20, 19, 0.06);
 }
-.logo { height: 58px; width: auto; display: block; }
+.logo { height: 64px; width: auto; display: block; }
 
 .wrap {
   width: min(86%, 1600px);
@@ -221,6 +221,7 @@
 
 /* Mobile */
 @media (max-width: 720px) {
+  .logo { height: 48px; }
   .wrap { width: auto; padding: 40px 20px 0; }
   .panel { width: auto; padding: 0 12px; margin-top: 56px; }
   .panelInner { padding: 48px 22px 56px; border-radius: 28px; }
