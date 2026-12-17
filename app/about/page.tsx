@@ -11,8 +11,8 @@ export const metadata: Metadata = {
     "I'm Finn. I started A&P Media at 15 to help fitness coaches get clients. Every coach whose calendar we fill brings that mission one step closer.",
 };
 
-// Where the "Contact me" button goes.
-const CONTACT = "https://cal.com/finn-ap-media/sprint-call";
+// Where the "Contact me" button goes (WhatsApp).
+const CONTACT = "https://wa.me/31857609723";
 
 const journey = [
   { title: "Writing", body: "A tech blog, then writing for an American tech company.", photo: "/assets/about/journey-1.jpg" },
