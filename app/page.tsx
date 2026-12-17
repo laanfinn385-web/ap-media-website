@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "./ScrollReveal";
+import { ArrowIcon, SiteFooter, SiteNav, SprintButton } from "@/components/site/Site";
 import h from "./home.module.css";
 
 export const metadata: Metadata = {
@@ -10,8 +11,6 @@ export const metadata: Metadata = {
     "We turn your Instagram profile into booked intake calls, all done for you. Miss it, and we keep working for free. Start with a free 7-day intake sprint.",
 };
 
-// Where every "Start my free 7-day intake sprint" button goes.
-const SPRINT = "/sprint";
 
 const coaches = [
   { name: "Melissa", src: "/assets/home/melissa.jpg" },
@@ -51,22 +50,6 @@ const included = [
   { title: "Direct contact", body: "WhatsApp access to Finn." },
 ];
 
-function ArrowIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
-function SprintButton({ className = "" }: { className?: string }) {
-  return (
-    <Link href={SPRINT} className={`${h.redBtn} ${className}`}>
-      Start my free 7-day intake sprint <ArrowIcon size={18} />
-    </Link>
-  );
-}
-
 function Avatars({ big = false }: { big?: boolean }) {
   return (
     <div className={`${h.avatars} ${big ? h.avatarsBig : ""}`}>
@@ -80,19 +63,7 @@ function Avatars({ big = false }: { big?: boolean }) {
 export default function Home() {
   return (
     <div className={h.page}>
-      {/* Nav */}
-      <header className={h.navWrap}>
-        <nav className={h.nav}>
-          <Link href="/" aria-label="A&P Media home" className={h.navLogo}>
-            <Image src="/assets/home/logo-white.png" alt="A&P Media" width={568} height={159} priority />
-          </Link>
-          <Link href={SPRINT} className={h.navBtn}>
-            <span className={h.navLong}>Start my free 7-day intake sprint</span>
-            <span className={h.navShort}>Free intake sprint</span>
-            <ArrowIcon size={15} />
-          </Link>
-        </nav>
-      </header>
+      <SiteNav />
 
       <main>
         {/* Hero */}
@@ -233,16 +204,7 @@ export default function Home() {
 
       <ScrollReveal pendingClass={h.pending} shownClass={h.shown} />
 
-      <footer className={h.footer}>
-        <div className={`${h.container} ${h.footerInner}`}>
-          <p>© 2026 A&amp;P Media — Articulate words, purposeful impact.</p>
-          <div className={h.footerLinks}>
-            <Link href="/partner">Become a partner</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/algemene-voorwaarden">Terms</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
