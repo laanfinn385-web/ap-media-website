@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Reveal from "@/components/homepage-v2/Reveal";
 import s from "./sprint.module.css";
 
 export const metadata: Metadata = {
@@ -77,16 +76,16 @@ export default function SprintPage() {
           </div>
 
           <div className={s.hero}>
-            <h1 className={`${s.h1} rise`}>
+            <h1 className={s.h1}>
               New intakes from your Instagram.
               <br />
               <span className={s.red}>For free.</span>
             </h1>
-            <p className={`${s.lead} rise`} style={{ animationDelay: "100ms" }}>
+            <p className={s.lead}>
               For seven days, we message your followers for you. The ones who are ready land in your calendar as
               intake calls. You just show up.
             </p>
-            <div className="rise" style={{ animationDelay: "200ms" }}>
+            <div>
               <ClaimButton />
             </div>
           </div>
@@ -95,22 +94,22 @@ export default function SprintPage() {
         {/* Benefits */}
         <section className={s.panel}>
           <div className={s.panelInner}>
-            <Reveal>
+            <div>
               <h2 className={s.h2}>Booked calls, not more views or clicks</h2>
               <p className={s.sub}>
                 Your followers already know you and want your coaching, most of them have just never been asked. The
                 sprint turns that quiet audience into real conversations and real intakes.
               </p>
-            </Reveal>
+            </div>
             <div className={s.cards}>
               {benefits.map((b, i) => (
-                <Reveal key={b.title} delay={i * 80} style={{ height: "100%" }}>
+                <div key={b.title} style={{ height: "100%" }}>
                   <div className={s.card}>
                     <div className={s.num}>{String(i + 1).padStart(2, "0")}</div>
                     <h3 className={s.cardTitle}>{b.title}</h3>
                     <p className={s.cardBody}>{b.body}</p>
                   </div>
-                </Reveal>
+                </div>
               ))}
             </div>
           </div>
@@ -118,19 +117,19 @@ export default function SprintPage() {
 
         {/* Steps */}
         <section className={s.wrap}>
-          <Reveal>
+          <div>
             <h2 className={s.h2}>Three steps. You record the video, I do the rest.</h2>
-          </Reveal>
+          </div>
           <ol className={s.steps}>
             {steps.map((st, i) => (
               <li key={st.title}>
-                <Reveal delay={i * 80} style={{ display: "flex", gap: 22 }}>
+                <div style={{ display: "flex", gap: 22 }}>
                   <span className={s.stepNum}>{i + 1}</span>
                   <div>
                     <h3 className={s.stepTitle}>{st.title}</h3>
                     <p className={s.stepBody}>{st.body}</p>
                   </div>
-                </Reveal>
+                </div>
               </li>
             ))}
           </ol>
@@ -138,25 +137,25 @@ export default function SprintPage() {
 
         {/* Coaches */}
         <section className={s.wrap}>
-          <Reveal>
+          <div>
             <h2 className={s.h2}>Real coaches I&apos;ve worked with</h2>
-          </Reveal>
+          </div>
           <div className={s.coaches}>
-            {coaches.map((c, i) => (
-              <Reveal key={c.name} delay={i * 100} style={{ display: "flex", alignItems: "center", gap: 32 }}>
+            {coaches.map((c) => (
+              <div key={c.name} style={{ display: "flex", alignItems: "center", gap: 32 }}>
                 <Image src={c.photo} alt={c.name} width={180} height={180} className={s.avatar} />
                 <div>
                   <div className={s.coachName}>{c.name}</div>
                   <p className={s.coachQuote}>{c.quote}</p>
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
         </section>
 
         {/* Final CTA */}
         <section className={s.wrap}>
-          <Reveal>
+          <div>
             <div className={s.final}>
               <h2 className={s.finalTitle}>
                 Your next clients already follow you.
@@ -166,7 +165,7 @@ export default function SprintPage() {
               <p className={s.finalSub}>Seven days. Free to start. You record one short video, I handle every DM.</p>
               <ClaimButton large />
             </div>
-          </Reveal>
+          </div>
         </section>
       </main>
 
