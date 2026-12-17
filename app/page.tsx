@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import ScrollReveal from "./ScrollReveal";
 import h from "./home.module.css";
 
 export const metadata: Metadata = {
@@ -138,8 +139,8 @@ export default function Home() {
         {/* Stats */}
         <div className={h.statsBand}>
           <div className={`${h.container} ${h.stats}`}>
-            {stats.map((s) => (
-              <div key={s.label} className={`${h.stat} ${h.reveal}`}>
+            {stats.map((s, i) => (
+              <div key={s.label} className={h.stat} data-reveal style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
                 <div className={h.statValue}>{s.value}</div>
                 <div className={h.statLabel}>{s.label}</div>
               </div>
@@ -149,7 +150,7 @@ export default function Home() {
 
         {/* Problem */}
         <div className={`${h.container} ${h.problem}`}>
-          <div className={h.reveal}>
+          <div data-reveal>
             <h2 className={h.h2}>
               You’re a great coach. Your calendar just isn’t full.
             </h2>
@@ -158,7 +159,7 @@ export default function Home() {
               have.
             </p>
           </div>
-          <div className={`${h.compare} ${h.reveal}`}>
+          <div className={h.compare} data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
             <ul className={h.colWithout}>
               <li className={h.colHead}>Without a system</li>
               {without.map((t) => (
@@ -177,7 +178,7 @@ export default function Home() {
         {/* What's included */}
         <div className={h.white}>
           <div className={`${h.container} ${h.system}`}>
-            <div className={h.reveal}>
+            <div data-reveal>
               <h2 className={`${h.h2} ${h.purple}`}>One managed system, all you do is film.</h2>
               <p className={h.systemLead}>
                 For each topic, you brain-dump what only you know into the A&amp;P Studio, the same dashboard where
@@ -187,7 +188,7 @@ export default function Home() {
             </div>
             <ol className={h.list}>
               {included.map((it, i) => (
-                <li key={it.title} className={h.reveal}>
+                <li key={it.title} data-reveal>
                   <span className={h.listNum}>{String(i + 1).padStart(2, "0")}</span>
                   <div>
                     <h3>{it.title}</h3>
@@ -201,11 +202,11 @@ export default function Home() {
 
         {/* Proof + about */}
         <div className={`${h.container} ${h.about}`}>
-          <div className={h.reveal}>
+          <div data-reveal>
             <h2 className={h.h3}>Helped coaches go from zero to their first intakes.</h2>
             <Avatars big />
           </div>
-          <div className={`${h.aboutCard} ${h.reveal}`}>
+          <div className={h.aboutCard} data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
             <Image src="/assets/home/finn.jpg" alt="Finn" width={274} height={274} className={h.finn} />
             <div>
               <h3 className={h.aboutTitle}>Built by Finn, 17</h3>
@@ -221,7 +222,7 @@ export default function Home() {
         </div>
 
         {/* Final CTA */}
-        <div className={`${h.container} ${h.final} ${h.reveal}`}>
+        <div className={`${h.container} ${h.final}`} data-reveal>
           <h2 className={h.finalTitle}>
             Ready for a <strong className={h.red}>full calendar?</strong>
           </h2>
@@ -229,6 +230,8 @@ export default function Home() {
           <SprintButton />
         </div>
       </main>
+
+      <ScrollReveal pendingClass={h.pending} shownClass={h.shown} />
 
       <footer className={h.footer}>
         <div className={`${h.container} ${h.footerInner}`}>

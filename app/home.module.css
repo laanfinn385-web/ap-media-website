@@ -404,13 +404,17 @@
     animation-delay: calc(300ms + var(--i) * 22ms), calc(1700ms + var(--r) * 180ms);
   }
 
-  /* Sections fade up as they scroll into view (browsers without support just show them) */
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: fadeUp linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-  }
 }
 .nowrap { white-space: nowrap; }
+
+/* Scroll reveal (driven by ScrollReveal.tsx) */
+.pending {
+  opacity: 0;
+  transform: translateY(32px);
+}
+.pending.shown {
+  opacity: 1;
+  transform: none;
+  transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1), transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--d, 0ms);
+}
