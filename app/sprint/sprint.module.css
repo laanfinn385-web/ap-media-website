@@ -10,9 +10,9 @@
 .logo { height: 58px; width: auto; display: block; }
 
 .wrap {
-  max-width: 1180px;
+  width: min(86%, 1600px);
   margin: 0 auto;
-  padding: 64px 32px 0;
+  padding: 64px 0 0;
 }
 
 .red { color: #ff3131; }
@@ -21,7 +21,7 @@
 .video {
   position: relative;
   aspect-ratio: 16 / 9;
-  max-height: 664px;
+  max-height: 720px;
   width: 100%;
   border-radius: 32px;
   background: #e8e2dc;
@@ -76,14 +76,13 @@
 
 /* Benefits panel */
 .panel {
-  max-width: 1340px;
+  width: min(92%, 1700px);
   margin: 88px auto 0;
-  padding: 0 32px;
 }
 .panelInner {
   background: #fcfbfa;
   border-radius: 40px;
-  padding: 88px 80px 96px;
+  padding: 88px max(3vw, 32px) 96px;
 }
 .h2 {
   font-size: clamp(30px, 3.4vw, 44px);
@@ -202,7 +201,7 @@
 /* Footer */
 .footer { background: #141413; color: #fff; padding: 44px 32px; }
 .footerInner {
-  max-width: 1180px;
+  width: min(86%, 1600px);
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -216,14 +215,14 @@
 /* Tablet */
 @media (max-width: 1024px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
-  .panelInner { padding: 64px 48px 72px; }
+  .panelInner { padding: 64px max(3vw, 28px) 72px; }
   .coaches { grid-template-columns: 1fr; }
 }
 
 /* Mobile */
 @media (max-width: 720px) {
-  .wrap { padding: 40px 20px 0; }
-  .panel { padding: 0 12px; margin-top: 56px; }
+  .wrap { width: auto; padding: 40px 20px 0; }
+  .panel { width: auto; padding: 0 12px; margin-top: 56px; }
   .panelInner { padding: 48px 22px 56px; border-radius: 28px; }
   .video { border-radius: 22px; }
   .play { width: 64px; height: 64px; }
