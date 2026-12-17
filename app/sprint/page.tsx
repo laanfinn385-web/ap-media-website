@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/homepage-v2/Reveal";
-import { CAL } from "@/components/homepage-v2/tokens";
 import s from "./sprint.module.css";
 
 export const metadata: Metadata = {
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 // Where the "Claim your free sprint" buttons go.
-const CTA_URL = CAL;
+const CTA_URL = "https://cal.com/finn-ap-media/sprint-call";
 
 const benefits = [
   {
