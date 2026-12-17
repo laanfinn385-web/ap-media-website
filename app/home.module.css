@@ -9,6 +9,8 @@
 .container { width: min(1600px, 86%); margin: 0 auto; }
 .red { color: #ff3131; font-weight: 600; }
 .purple { color: #430074; }
+/* Archivo Black has one weight: stop the browser faking a bolder one */
+.h1 .red, .finalTitle .red { font-weight: 400; }
 
 /* ---------- Nav ---------- */
 .navWrap {
@@ -102,10 +104,11 @@
   padding: 72px 0 96px;
 }
 .h1 {
-  font-size: clamp(44px, 6vw, 86px);
-  font-weight: 300;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-family: var(--font-archivo-black), "Archivo Black", Arial, sans-serif;
+  font-weight: 400;
+  font-size: clamp(38px, 5vw, 72px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
   margin: 0;
 }
 .heroLead {
@@ -190,10 +193,11 @@
   padding: 128px 0 140px;
 }
 .h2 {
-  font-size: clamp(34px, 3.8vw, 56px);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-family: var(--font-archivo-black), "Archivo Black", Arial, sans-serif;
+  font-weight: 400;
+  font-size: clamp(30px, 3.2vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   margin: 0;
 }
 .problemLead {
@@ -256,10 +260,11 @@
   padding: 170px 0 0;
 }
 .h3 {
-  font-size: clamp(28px, 2.7vw, 38px);
-  font-weight: 500;
+  font-family: var(--font-archivo-black), "Archivo Black", Arial, sans-serif;
+  font-weight: 400;
+  font-size: clamp(24px, 2.2vw, 32px);
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
   margin: 0;
 }
 .aboutCard {
@@ -288,9 +293,10 @@
 /* ---------- Final CTA ---------- */
 .final { text-align: center; padding: 170px 0 140px; }
 .finalTitle {
-  font-size: clamp(44px, 6vw, 84px);
-  font-weight: 300;
-  letter-spacing: -0.025em;
+  font-family: var(--font-archivo-black), "Archivo Black", Arial, sans-serif;
+  font-weight: 400;
+  font-size: clamp(38px, 5vw, 72px);
+  letter-spacing: -0.03em;
   line-height: 1.05;
   margin: 0;
 }
