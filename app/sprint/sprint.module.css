@@ -17,29 +17,50 @@
 
 .red { color: #ff3131; }
 
-/* Video placeholder */
+/* Video (VSL) */
 .video {
   position: relative;
   aspect-ratio: 16 / 9;
-  max-height: 720px;
   width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
   border-radius: 32px;
-  background: #e8e2dc;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.play {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
+  overflow: hidden;
   background: #141413;
+}
+.videoEl { width: 100%; height: 100%; object-fit: cover; display: block; }
+.soundBtn {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 26px 16px 18px;
+  border: 0;
+  border-radius: 20px;
+  background: rgba(255, 49, 49, 0.94);
   color: #fff;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+  transition: background 200ms ease, transform 200ms ease;
+}
+.soundBtn:hover { background: #ff5b5b; transform: translateX(-50%) scale(1.03); }
+.soundIcon {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-left: 4px;
 }
+.soundText { display: flex; flex-direction: column; font-size: 14px; line-height: 1.3; }
+.soundText strong { font-size: 19px; font-weight: 600; }
 
 /* Hero */
 .hero { text-align: center; padding: 56px 0 24px; }
@@ -226,7 +247,11 @@
   .panel { width: auto; padding: 0 12px; margin-top: 56px; }
   .panelInner { padding: 48px 22px 56px; border-radius: 28px; }
   .video { border-radius: 22px; }
-  .play { width: 64px; height: 64px; }
+  .soundBtn { bottom: 6%; gap: 10px; padding: 10px 16px 10px 10px; border-radius: 14px; }
+  .soundIcon { width: 38px; height: 38px; flex-basis: 38px; }
+  .soundIcon svg { width: 20px; height: 20px; }
+  .soundText { font-size: 12px; }
+  .soundText strong { font-size: 15px; }
   .hero { padding-top: 36px; }
   .lead { font-size: 16px; margin: 24px auto 28px; }
   .cards { grid-template-columns: 1fr; gap: 16px; margin-top: 36px; }

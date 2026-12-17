@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import VslPlayer from "./VslPlayer";
 import s from "./sprint.module.css";
 
 export const metadata: Metadata = {
@@ -67,13 +68,7 @@ export default function SprintPage() {
       <main>
         {/* Hero */}
         <section className={s.wrap}>
-          <div className={s.video} role="img" aria-label="Video coming soon">
-            <span className={s.play} aria-hidden="true">
-              <svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor">
-                <path d="M15 7.27a2 2 0 0 1 0 3.46L3 17.66A2 2 0 0 1 0 15.93V2.07A2 2 0 0 1 3 .34z" />
-              </svg>
-            </span>
-          </div>
+          <VslPlayer />
 
           <div className={s.hero}>
             <h1 className={s.h1}>
