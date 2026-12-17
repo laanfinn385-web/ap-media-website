@@ -6,7 +6,7 @@
   font-family: var(--font-sofia), "Sofia Sans", Arial, sans-serif;
   overflow-x: clip;
 }
-.container { width: min(1200px, 86%); margin: 0 auto; }
+.container { width: min(1600px, 86%); margin: 0 auto; }
 .red { color: #ff3131; font-weight: 600; }
 .purple { color: #430074; }
 
@@ -18,7 +18,7 @@
   padding: 24px 0 0;
 }
 .nav {
-  width: min(1240px, calc(100% - 32px));
+  width: min(1660px, 90%);
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -153,8 +153,8 @@
 .dots {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 10px;
-  max-width: 360px;
+  gap: 12px;
+  max-width: 420px;
   margin: 0 auto;
 }
 .dot, .dotOn { aspect-ratio: 1; border-radius: 50%; background: #4e1f73; }
@@ -356,3 +356,49 @@
 
   .footerInner { flex-direction: column; align-items: flex-start; gap: 24px; padding: 32px 0 44px; }
 }
+
+/* ---------- Animations ----------
+   All CSS: nothing is shown and then hidden again, so there is no flash. */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dotIn {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dotLight {
+  0% { background: #4e1f73; transform: scale(1); }
+  45% { background: #ff3131; transform: scale(1.22); box-shadow: 0 0 0 8px rgba(255, 49, 49, 0.18); }
+  100% { background: #ff3131; transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 49, 49, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero copy rises in on load, one after another */
+  .heroCopy > * { animation: fadeUp 800ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .heroCopy > :nth-child(2) { animation-delay: 120ms; }
+  .heroCopy > :nth-child(3) { animation-delay: 240ms; }
+  .heroCopy > :nth-child(4) { animation-delay: 360ms; }
+  .gridCard { animation: fadeUp 900ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both; }
+
+  /* Dots appear one at a time, then each week's booked call lights up red */
+  .dot, .dotOn {
+    animation: dotIn 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(300ms + var(--i) * 22ms);
+  }
+  .dotOn {
+    background: #4e1f73;
+    animation: dotIn 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both, dotLight 600ms ease-out forwards;
+    animation-delay: calc(300ms + var(--i) * 22ms), calc(1700ms + var(--r) * 180ms);
+  }
+
+  /* Sections fade up as they scroll into view (browsers without support just show them) */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: fadeUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+.nowrap { white-space: nowrap; }

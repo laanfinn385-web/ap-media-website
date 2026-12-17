@@ -98,7 +98,7 @@ export default function Home() {
         <div className={`${h.container} ${h.hero}`}>
           <div className={h.heroCopy}>
             <h1 className={h.h1}>
-              8 intake calls in 8 weeks.
+              8 intake calls in <span className={h.nowrap}>8 weeks.</span>
               <br />
               <strong className={h.red}>Guaranteed.</strong>
             </h1>
@@ -123,7 +123,11 @@ export default function Home() {
             <div className={h.dots}>
               {bookedPerWeek.flatMap((col, row) =>
                 Array.from({ length: 7 }, (_, c) => (
-                  <span key={`${row}-${c}`} className={c === col ? h.dotOn : h.dot} />
+                  <span
+                    key={`${row}-${c}`}
+                    className={c === col ? h.dotOn : h.dot}
+                    style={{ "--i": row * 7 + c, "--r": row } as React.CSSProperties}
+                  />
                 ))
               )}
             </div>
@@ -135,7 +139,7 @@ export default function Home() {
         <div className={h.statsBand}>
           <div className={`${h.container} ${h.stats}`}>
             {stats.map((s) => (
-              <div key={s.label} className={h.stat}>
+              <div key={s.label} className={`${h.stat} ${h.reveal}`}>
                 <div className={h.statValue}>{s.value}</div>
                 <div className={h.statLabel}>{s.label}</div>
               </div>
@@ -145,7 +149,7 @@ export default function Home() {
 
         {/* Problem */}
         <div className={`${h.container} ${h.problem}`}>
-          <div>
+          <div className={h.reveal}>
             <h2 className={h.h2}>
               You’re a great coach. Your calendar just isn’t full.
             </h2>
@@ -154,7 +158,7 @@ export default function Home() {
               have.
             </p>
           </div>
-          <div className={h.compare}>
+          <div className={`${h.compare} ${h.reveal}`}>
             <ul className={h.colWithout}>
               <li className={h.colHead}>Without a system</li>
               {without.map((t) => (
@@ -173,7 +177,7 @@ export default function Home() {
         {/* What's included */}
         <div className={h.white}>
           <div className={`${h.container} ${h.system}`}>
-            <div>
+            <div className={h.reveal}>
               <h2 className={`${h.h2} ${h.purple}`}>One managed system, all you do is film.</h2>
               <p className={h.systemLead}>
                 For each topic, you brain-dump what only you know into the A&amp;P Studio, the same dashboard where
@@ -183,7 +187,7 @@ export default function Home() {
             </div>
             <ol className={h.list}>
               {included.map((it, i) => (
-                <li key={it.title}>
+                <li key={it.title} className={h.reveal}>
                   <span className={h.listNum}>{String(i + 1).padStart(2, "0")}</span>
                   <div>
                     <h3>{it.title}</h3>
@@ -197,11 +201,11 @@ export default function Home() {
 
         {/* Proof + about */}
         <div className={`${h.container} ${h.about}`}>
-          <div>
+          <div className={h.reveal}>
             <h2 className={h.h3}>Helped coaches go from zero to their first intakes.</h2>
             <Avatars big />
           </div>
-          <div className={h.aboutCard}>
+          <div className={`${h.aboutCard} ${h.reveal}`}>
             <Image src="/assets/home/finn.jpg" alt="Finn" width={274} height={274} className={h.finn} />
             <div>
               <h3 className={h.aboutTitle}>Built by Finn, 17</h3>
@@ -217,7 +221,7 @@ export default function Home() {
         </div>
 
         {/* Final CTA */}
-        <div className={`${h.container} ${h.final}`}>
+        <div className={`${h.container} ${h.final} ${h.reveal}`}>
           <h2 className={h.finalTitle}>
             Ready for a <strong className={h.red}>full calendar?</strong>
           </h2>
