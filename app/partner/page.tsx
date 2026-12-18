@@ -21,8 +21,8 @@ const LIFTED = "#FCFBFA";
 
 const faqItems = [
   {
-    q: "When do I receive the €500?",
-    a: "As soon as the coach you referred makes their first payment, I transfer the €500 to you via bank transfer. On average within 5 business days after signing.",
+    q: "When do I receive the €200?",
+    a: "As soon as the coach you referred makes their first payment, I transfer the €200 to you via bank transfer. On average within 5 business days after signing.",
   },
   {
     q: "What if the coach doesn't convert?",
@@ -43,7 +43,7 @@ function Calculator() {
   const [coaches, setCoaches] = useState(5);
   const [convPct, setConvPct] = useState(30);
 
-  const monthly = Math.round(coaches * (convPct / 100)) * 500;
+  const monthly = Math.round(coaches * (convPct / 100)) * 200;
 
   return (
     <section style={{ padding: "40px 32px 80px" }}>
@@ -136,7 +136,7 @@ function Calculator() {
               €{monthly.toLocaleString("nl-NL")}
             </div>
             <div style={{ fontSize: 14, color: "rgba(243,240,238,0.6)", marginTop: 16, lineHeight: 1.5 }}>
-              {Math.round(coaches * (convPct / 100))} client{Math.round(coaches * (convPct / 100)) !== 1 ? "s" : ""} × €500 commission
+              {Math.round(coaches * (convPct / 100))} client{Math.round(coaches * (convPct / 100)) !== 1 ? "s" : ""} × €200 commission
             </div>
             <div style={{ marginTop: 28, padding: "10px 18px", borderRadius: 999, background: "rgba(243,240,238,0.1)", border: "1px solid rgba(243,240,238,0.18)", fontSize: 13, color: "rgba(243,240,238,0.8)" }}>
               Paid out per coach who becomes a client
@@ -323,7 +323,7 @@ export default function PartnerPage() {
             style={{ fontSize: "clamp(44px, 7vw, 96px)", lineHeight: 0.96, letterSpacing: "-0.04em", fontWeight: 500, color: INK, margin: "24px 0 28px" }}
           >
             Earn{" "}
-            <span style={{ color: PURPLE }}>€500</span>
+            <span style={{ color: PURPLE }}>€200</span>
             <br />
             per coach you refer.
           </h1>
@@ -332,7 +332,7 @@ export default function PartnerPage() {
             className="hero-sub"
             style={{ fontSize: 20, lineHeight: 1.55, fontWeight: 450, color: "#555", margin: "0 auto 44px", maxWidth: 640 }}
           >
-            A&amp;P Media helps online fitness coaches build a full calendar via Instagram — without cold outreach. Do you know coaches who want that too? Refer them and receive €500 for every coach who becomes a client.
+            A&amp;P Media helps online fitness coaches build a full calendar via Instagram — without cold outreach. Do you know coaches who want that too? Refer them and receive €200 for every coach who becomes a client.
           </p>
 
           <div className="hero-cta" style={{ display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap", marginBottom: 48 }}>
@@ -382,7 +382,7 @@ export default function PartnerPage() {
               Three steps. That's it.
             </h2>
             <p style={{ fontSize: 17, color: "#555", margin: 0, lineHeight: 1.55 }}>
-              You refer a name — I do the rest, and you receive €500.
+              You refer a name — I do the rest, and you receive €200.
             </p>
           </div>
 
@@ -392,7 +392,7 @@ export default function PartnerPage() {
             {[
               { n: "01", h: "You refer a lead", body: "Do you know an online fitness coach who wants to grow via Instagram? Send me a message with their contact details. That's all you need to do.", tag: "STEP 1" },
               { n: "02", h: "I schedule the call", body: "I get in touch with the coach, schedule a free growth call and close the deal. You're not needed for anything else.", tag: "STEP 2" },
-              { n: "03", h: "You receive €500", body: "As soon as the coach makes their first payment, you receive €500 via bank transfer. Fast, transparent and hassle-free.", tag: "STEP 3" },
+              { n: "03", h: "You receive €200", body: "As soon as the coach makes their first payment, you receive €200 via bank transfer. Fast, transparent and hassle-free.", tag: "STEP 3" },
             ].map((s, i) => (
               <article key={i} className="step-card" style={{ background: LIFTED, borderRadius: 24, padding: "32px 28px", position: "relative", zIndex: 1, boxShadow: "0 4px 24px rgba(0,0,0,0.04)", minHeight: 280 }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
