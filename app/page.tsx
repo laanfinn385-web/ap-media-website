@@ -22,11 +22,81 @@ const coaches = [
 const bookedPerWeek = [3, 1, 5, 1, 2, 4, 1, 5];
 
 const stats = [
-  { value: "8", label: "booked intakes in 8 weeks, guaranteed" },
-  { value: "5×", label: "posts a week, done for you" },
-  { value: "4", label: "lead sources, one system" },
-  { value: "7", label: "days to set up your intake engine" },
+  { value: "150K+", label: "views generated" },
+  { value: "20K+", label: "profile visits" },
+  { value: "50+", label: "conversations started" },
+  { value: "~20 hrs", label: "saved per week" },
 ];
+
+const keeps = [
+  { tag: "Clients", title: "8 booked intakes in 8 weeks", body: "Miss it, and I keep working for free.", dark: true },
+  { tag: "Audience", title: "~150K views per coach", note: "*In the first 2 months", body: "People who now know you, and keep watching." },
+  { tag: "Time", title: "~20 hours a week back", body: "Scripting, editing, posting and DMs are all handled." },
+  { tag: "System", title: "Yours to keep", body: "The Intake Engine, your landing page and dashboard. You keep all of it." },
+];
+
+const steps = [
+  { title: "Free 7-day intake sprint", body: "We DM your existing followers and book intakes. Then a review call on day 7." },
+  { title: "Live in 7 days", body: "Your Intake Engine, landing page and content plan, built in a week." },
+  { title: "8 weeks to 8 intakes", body: "We post, follow up and track every intake. You coach." },
+];
+
+const results = [
+  {
+    name: "Melissa",
+    photo: "/assets/home/melissa.jpg",
+    about: "Busy-mum coach · 0 intakes from IG before",
+    numbers: [["220K", "views"], ["3800", "profile visits"], ["50", "conversations"], ["9", "intakes"]],
+  },
+  {
+    name: "Umit",
+    photo: "/assets/home/umit.jpg",
+    about: "Busy-adults coach · never posted on IG before",
+    numbers: [["50K", "views"], ["1000", "profile visits"], ["40", "conversations"], ["8", "intakes"]],
+  },
+];
+
+// [what you need, hire it yourself, highlight the A&P tick in red]
+const hireRows: [string, string, boolean][] = [
+  ["Reel editor (20 a month)", "~$1,000/month", false],
+  ["DM setter", "~$800–1,200/month", false],
+  ["Strategy, scripting, landing page, automations", "Extra", false],
+  ["Managing all of them", "Your time", false],
+  ["Intake guarantee", "×", true],
+];
+
+const faqs = [
+  {
+    q: "How much do I have to film?",
+    a: "At least 5 videos a week. For each topic you brain-dump what you know in the A&P Studio, we write the scripts, and we handle the editing, posting and DMs.",
+  },
+  {
+    q: "What if I don’t get 8 intakes?",
+    a: "Then we keep working for free until you reach 8. The guarantee is extra work, not a refund, and it applies as long as you keep your side of the deal, like filming 5 videos a week.",
+  },
+  {
+    q: "Do I need a big following?",
+    a: "No. Umit had never posted on Instagram before he started. The sprint starts with the followers you already have, and the content brings in new ones.",
+  },
+  {
+    q: "Is my account safe?",
+    a: "Yes. We only use your account for the agreed work. We never buy followers or fake testimonials, and never do anything that knowingly risks a block.",
+  },
+  {
+    q: "What do I keep if I stop?",
+    a: "Your Intake Engine, your landing page and your dashboard, plus all the content we made for you once it’s paid for.",
+  },
+];
+
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
+
+function Check({ red = false }: { red?: boolean }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={red ? "#ff3131" : "#430074"} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-label="Included">
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  );
+}
 
 const without = [
   "Posting when you have time",
@@ -50,9 +120,9 @@ const included = [
   { title: "Direct contact", body: "WhatsApp access to Finn." },
 ];
 
-function Avatars({ big = false }: { big?: boolean }) {
+function Avatars() {
   return (
-    <div className={`${h.avatars} ${big ? h.avatarsBig : ""}`}>
+    <div className={h.avatars}>
       {coaches.map((c) => (
         <Image key={c.name} src={c.src} alt={c.name} width={150} height={150} className={h.avatar} />
       ))}
@@ -75,8 +145,8 @@ export default function Home() {
               <strong className={h.red}>Guaranteed.</strong>
             </h1>
             <p className={h.heroLead}>
-              We turn your Instagram profile into booked intake calls — all done for you, with the full schedule
-              method. Miss it, and we keep working for free.
+              Plus the audience, the system and the 20 hours a week that come with it. All done for you. You just
+              film.
             </p>
             <SprintButton />
             <div className={h.proof}>
@@ -107,15 +177,20 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Stats */}
+        {/* Results after 2 months */}
         <div className={h.statsBand}>
-          <div className={`${h.container} ${h.stats}`}>
-            {stats.map((s, i) => (
-              <div key={s.label} className={h.stat} data-reveal style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
-                <div className={h.statValue}>{s.value}</div>
-                <div className={h.statLabel}>{s.label}</div>
-              </div>
-            ))}
+          <div className={h.container}>
+            <h2 className={h.statsTitle} data-reveal>
+              What every client gets after <span className={h.red}>just 2 months.</span>
+            </h2>
+            <div className={h.stats}>
+              {stats.map((s, i) => (
+                <div key={s.label} className={h.stat} data-reveal style={delay(i * 90)}>
+                  <div className={h.statValue}>{s.value}</div>
+                  <div className={h.statLabel}>{s.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -126,11 +201,11 @@ export default function Home() {
               You’re a great coach. Your calendar just isn’t full.
             </h2>
             <p className={h.problemLead}>
-              The gap isn’t your coaching. It’s content, follow-up and automation — and those take hours you don’t
+              The gap isn’t your coaching. It’s content, follow-up and automation, and those take hours you don’t
               have.
             </p>
           </div>
-          <div className={h.compare} data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
+          <div className={h.compare} data-reveal style={delay(120)}>
             <ul className={h.colWithout}>
               <li className={h.colHead}>Without a system</li>
               {without.map((t) => (
@@ -146,8 +221,147 @@ export default function Home() {
           </div>
         </div>
 
-        {/* What's included */}
+        {/* Four things you keep */}
         <div className={h.white}>
+          <div className={`${h.container} ${h.keepWrap}`}>
+            <h2 className={`${h.h2} ${h.purple} ${h.narrowTitle}`} data-reveal>
+              More than <em>just</em> calls. Four things you keep.
+            </h2>
+            <div className={h.keeps}>
+              {keeps.map((k, i) => (
+                <div key={k.tag} className={`${h.keep} ${k.dark ? h.keepDark : ""}`} data-reveal style={delay(i * 100)}>
+                  <p className={h.keepTag}>{k.tag}</p>
+                  <h3>{k.title}</h3>
+                  {k.note && <p className={h.keepNote}>{k.note}</p>}
+                  <p>{k.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 22 hours to 1.5 */}
+        <div className={h.lavender}>
+          <div className={`${h.container} ${h.hours}`}>
+            <div data-reveal>
+              <h2 className={`${h.h2} ${h.purple}`}>From 22 hours to 1.5.</h2>
+              <p className={h.hoursLead}>
+                Scripting, editing, posting and chasing DMs, gone from your week. You keep the part only you can do:
+                filming.
+              </p>
+            </div>
+            <div className={h.hoursCard} data-reveal style={delay(120)}>
+              <div className={h.barRow}>
+                <span>Doing it alone</span>
+                <strong>~22 h</strong>
+              </div>
+              <div className={h.barTrack}>
+                <div className={h.barAlone} />
+              </div>
+              <div className={h.barRow}>
+                <span>With A&amp;P Media</span>
+                <strong className={h.red}>~1.5 h</strong>
+              </div>
+              <div className={h.barTrack}>
+                <div className={h.barUs} />
+              </div>
+              <p className={h.barNote}>Plus filming</p>
+              <div className={h.axis}>
+                <span>0 h</span>
+                <span>11 h</span>
+                <span>22 h a week</span>
+              </div>
+              <p className={h.hoursTotal}>
+                <strong>160+ hours</strong> back over the 8 weeks. That’s about 4 full work weeks.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* How it works */}
+        <div className={`${h.whitePlain} ${h.anchor}`} id="how-it-works">
+          <div className={`${h.container} ${h.stepsWrap}`}>
+            <div data-reveal>
+              <p className={h.eyebrow}>
+                <i /> How it works
+              </p>
+              <h2 className={`${h.h2} ${h.purple}`}>Three steps to a full calendar.</h2>
+            </div>
+            <ol className={h.steps}>
+              {steps.map((s, i) => (
+                <li key={s.title} className={i === steps.length - 1 ? h.stepLast : ""} data-reveal style={delay(i * 110)}>
+                  <span className={h.stepNum}>{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        {/* Coach results */}
+        <div className={`${h.container} ${h.resultsWrap}`}>
+          <h2 className={h.h2} data-reveal>
+            Coaches who went from zero to intakes.
+          </h2>
+          <div className={h.results}>
+            {results.map((r, i) => (
+              <div key={r.name} className={h.result} data-reveal style={delay(i * 120)}>
+                <div className={h.resultHead}>
+                  <Image src={r.photo} alt={r.name} width={150} height={150} className={h.resultPhoto} />
+                  <div>
+                    <h3>{r.name}</h3>
+                    <p>{r.about}</p>
+                  </div>
+                </div>
+                <dl className={h.resultNums}>
+                  {r.numbers.map(([value, label]) => (
+                    <div key={label}>
+                      <dt className={label === "intakes" ? h.red : ""}>{value}</dt>
+                      <dd>{label}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Hire it yourself + system */}
+        <div className={h.white}>
+          <div className={`${h.container} ${h.hireWrap}`}>
+            <div data-reveal>
+              <p className={h.eyebrow}>
+                <i /> Or hire it yourself
+              </p>
+              <h2 className={`${h.h2} ${h.purple} ${h.narrowTitle}`}>
+                One person, one system, for about what an editor alone costs.
+              </h2>
+            </div>
+            <div className={h.tableCard} data-reveal style={delay(120)}>
+              <table className={h.table}>
+                <thead>
+                  <tr>
+                    <th>What you need</th>
+                    <th>Hire it yourself</th>
+                    <th className={h.red}>A&amp;P Media</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {hireRows.map(([need, cost, red]) => (
+                    <tr key={need}>
+                      <td>{need}</td>
+                      <td>{cost}</td>
+                      <td>
+                        <Check red={red} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <div className={`${h.container} ${h.system}`}>
             <div data-reveal>
               <h2 className={`${h.h2} ${h.purple}`}>One managed system, all you do is film.</h2>
@@ -171,13 +385,9 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Proof + about */}
-        <div className={`${h.container} ${h.about}`}>
-          <div data-reveal>
-            <h2 className={h.h3}>Helped coaches go from zero to their first intakes.</h2>
-            <Avatars big />
-          </div>
-          <div className={h.aboutCard} data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
+        {/* Built by Finn */}
+        <div className={`${h.container} ${h.finnWrap}`}>
+          <div className={h.aboutCard} data-reveal>
             <Image src="/assets/home/finn.jpg" alt="Finn" width={274} height={274} className={h.finn} />
             <div>
               <h3 className={h.aboutTitle}>Built by Finn, 17</h3>
@@ -188,6 +398,29 @@ export default function Home() {
               <Link href="/about" className={h.whiteBtn}>
                 About me <ArrowIcon size={15} />
               </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* FAQ */}
+        <div className={h.white}>
+          <div className={`${h.container} ${h.faqWrap}`}>
+            <div data-reveal>
+              <p className={h.eyebrow}>
+                <i /> FAQ
+              </p>
+              <h2 className={`${h.h2} ${h.purple}`}>Questions before the call.</h2>
+            </div>
+            <div className={h.faq} data-reveal style={delay(100)}>
+              {faqs.map((f) => (
+                <details key={f.q}>
+                  <summary>
+                    {f.q}
+                    <span aria-hidden="true" />
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </div>
