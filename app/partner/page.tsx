@@ -1,668 +1,157 @@
-"use client";
+import type { Metadata } from "next";
+import ScrollReveal from "../ScrollReveal";
+import { ArrowIcon, SiteFooter, SiteNav } from "@/components/site/Site";
+import h from "../home.module.css";
+import p from "./partner.module.css";
 
-import { useRef, useState } from "react";
-import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import Arrow from "@/components/shared/Arrow";
-import Eyebrow from "@/components/shared/Eyebrow";
+export const metadata: Metadata = {
+  title: "Partner program — A&P Media",
+  description:
+    "Earn €200 for every coach you refer. You know coaches who need more clients. We fill their calendar. You get paid when they join.",
+};
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+// "Become a partner" and "Get in touch" open a WhatsApp chat with Finn.
+const WHATSAPP = "https://wa.me/31857609723";
 
-const PURPLE = "#3B0F66";
-const PURPLE_DEEP = "#2A0A4A";
-const SPARK = "#F37338";
-const INK = "#141413";
-const CANVAS = "#F3F0EE";
-const LIFTED = "#FCFBFA";
+const steps = [
+  { title: "You refer a coach", body: "An online fitness coach who wants more clients from Instagram. A name and handle is enough." },
+  { title: "We do the rest", body: "We reach out, run their free 7-day intake sprint and handle the call. No selling on your side." },
+  { title: "You get €200", body: "Paid by bank transfer after the coach’s first payment. No cap on how many you refer." },
+];
 
-const faqItems = [
+const whoToSend = [
+  "Online or hybrid fitness coaches",
+  "With a real coaching offer, not a low-priced PDF",
+  "Willing to film at least 5 videos a week",
+  "Want more clients from Instagram, without spending all day in DMs",
+];
+
+const faqs = [
   {
-    q: "When do I receive the €200?",
-    a: "As soon as the coach you referred makes their first payment, I transfer the €200 to you via bank transfer. On average within 5 business days after signing.",
+    q: "When do I get my €200?",
+    a: "As soon as the coach you referred makes their first payment, we send the €200 to you by bank transfer. Usually within 5 working days after they sign.",
   },
   {
-    q: "What if the coach doesn't convert?",
-    a: "Then you don't receive a commission for that lead — that's fair and transparent. You still take zero risk and only invest your time. There's no minimum, no contract, and no obligation to continue.",
+    q: "What if the coach doesn’t sign up?",
+    a: "Then there’s no commission for that coach. You only spend a little time, and there’s no minimum, no contract and no obligation to keep going.",
   },
   {
-    q: "Who's the ideal lead?",
-    a: "An online fitness coach who actively wants to grow via Instagram, but struggles with consistent content or turning followers into paying clients. Coaches who already have some followers but no system yet are an ideal match.",
+    q: "Who is the ideal coach to refer?",
+    a: "An online or hybrid fitness coach with a real coaching offer, who is willing to film at least 5 videos a week and wants more clients from Instagram without spending all day in DMs.",
   },
   {
-    q: "Do you refer back as well?",
-    a: "Yes, actively. When coaches ask me questions about services outside my offer — think supplements, gym equipment or accounting software — I refer them to my partners. That's how a good partnership works.",
+    q: "Do you refer coaches back to me?",
+    a: "Yes. Coaches often ask us about things we don’t do, like supplements, gym equipment or accounting software. If that’s you, we send them your way.",
   },
 ];
 
-// ── Commission Calculator ─────────────────────────────────────────────────────
-function Calculator() {
-  const [coaches, setCoaches] = useState(5);
-  const [convPct, setConvPct] = useState(30);
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-  const monthly = Math.round(coaches * (convPct / 100)) * 200;
-
+function WhatsAppButton({ label }: { label: string }) {
   return (
-    <section style={{ padding: "40px 32px 80px" }}>
-      <div
-        style={{
-          maxWidth: 1180,
-          margin: "0 auto",
-          background: LIFTED,
-          borderRadius: 40,
-          padding: "64px 56px",
-          boxShadow: "0 4px 24px rgba(0,0,0,0.04)",
-        }}
-      >
-        <div style={{ textAlign: "center", maxWidth: 680, margin: "0 auto 56px" }}>
-          <Eyebrow center color={PURPLE} dot={SPARK}>Commission calculator</Eyebrow>
-          <h2 style={{ fontSize: "clamp(30px, 4vw, 48px)", lineHeight: 1.08, letterSpacing: "-0.025em", fontWeight: 500, color: INK, margin: "20px 0 16px" }}>
-            What can you earn?
-          </h2>
-          <p style={{ fontSize: 17, color: "#555", margin: 0, lineHeight: 1.55 }}>
-            Slide the controls and see instantly what your network is worth.
+    <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={h.redBtn}>
+      {label} <ArrowIcon size={18} />
+    </a>
+  );
+}
+
+export default function Partner() {
+  return (
+    <div className={h.page}>
+      <SiteNav />
+
+      <main>
+        {/* Hero */}
+        <div className={`${h.container} ${p.hero}`}>
+          <p className={p.eyebrow}>
+            <i /> Partner program
           </p>
-        </div>
-
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }}>
-          {/* Sliders */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 48 }}>
-            {/* Slider 1 */}
-            <div>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 16 }}>
-                <label style={{ fontSize: 14, fontWeight: 700, color: "#696969", letterSpacing: "0.04em", textTransform: "uppercase" }}>
-                  Coaches per month
-                </label>
-                <span style={{ fontSize: 28, fontWeight: 500, color: PURPLE, letterSpacing: "-0.02em" }}>{coaches}</span>
-              </div>
-              <input
-                type="range"
-                min={1}
-                max={20}
-                value={coaches}
-                onChange={(e) => setCoaches(Number(e.target.value))}
-                style={{ width: "100%", accentColor: PURPLE, height: 4, cursor: "pointer" }}
-              />
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "#999", marginTop: 8 }}>
-                <span>1</span><span>20</span>
-              </div>
-            </div>
-
-            {/* Slider 2 */}
-            <div>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 16 }}>
-                <label style={{ fontSize: 14, fontWeight: 700, color: "#696969", letterSpacing: "0.04em", textTransform: "uppercase" }}>
-                  Estimated conversion
-                </label>
-                <span style={{ fontSize: 28, fontWeight: 500, color: PURPLE, letterSpacing: "-0.02em" }}>{convPct}%</span>
-              </div>
-              <input
-                type="range"
-                min={10}
-                max={70}
-                step={5}
-                value={convPct}
-                onChange={(e) => setConvPct(Number(e.target.value))}
-                style={{ width: "100%", accentColor: PURPLE, height: 4, cursor: "pointer" }}
-              />
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "#999", marginTop: 8 }}>
-                <span>10%</span><span>70%</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Output */}
-          <div
-            style={{
-              background: `linear-gradient(135deg, ${PURPLE} 0%, ${PURPLE_DEEP} 100%)`,
-              borderRadius: 28,
-              padding: "48px 40px",
-              textAlign: "center",
-              color: CANVAS,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              minHeight: 240,
-            }}
-          >
-            <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "rgba(243,240,238,0.7)", marginBottom: 16 }}>
-              Monthly earnings
-            </div>
-            <div style={{ fontSize: "clamp(52px, 7vw, 80px)", fontWeight: 500, letterSpacing: "-0.04em", lineHeight: 1, color: "#fff" }}>
-              €{monthly.toLocaleString("nl-NL")}
-            </div>
-            <div style={{ fontSize: 14, color: "rgba(243,240,238,0.6)", marginTop: 16, lineHeight: 1.5 }}>
-              {Math.round(coaches * (convPct / 100))} client{Math.round(coaches * (convPct / 100)) !== 1 ? "s" : ""} × €200 commission
-            </div>
-            <div style={{ marginTop: 28, padding: "10px 18px", borderRadius: 999, background: "rgba(243,240,238,0.1)", border: "1px solid rgba(243,240,238,0.18)", fontSize: 13, color: "rgba(243,240,238,0.8)" }}>
-              Paid out per coach who becomes a client
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ── FAQ ───────────────────────────────────────────────────────────────────────
-function FAQ() {
-  const [open, setOpen] = useState<number | null>(null);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.from(".faq-header", { y: 30, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: sectionRef.current!, start: "top 80%", toggleActions: "play none none none" } });
-      gsap.from(".faq-item", { y: 24, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power2.out", scrollTrigger: { trigger: sectionRef.current!, start: "top 72%", toggleActions: "play none none none" } });
-    },
-    { scope: sectionRef }
-  );
-
-  return (
-    <section ref={sectionRef} style={{ padding: "40px 32px 80px" }}>
-      <div style={{ maxWidth: 800, margin: "0 auto" }}>
-        <div className="faq-header" style={{ textAlign: "center", marginBottom: 48 }}>
-          <Eyebrow center color={PURPLE} dot={SPARK}>Frequently asked questions</Eyebrow>
-          <h2 style={{ fontSize: "clamp(28px, 3.8vw, 44px)", lineHeight: 1.08, letterSpacing: "-0.025em", fontWeight: 500, color: INK, margin: "20px 0 0" }}>
-            Everything you want to know.
-          </h2>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          {faqItems.map((item, i) => (
-            <div
-              key={i}
-              className="faq-item"
-              style={{ background: LIFTED, borderRadius: 20, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}
-            >
-              <button
-                onClick={() => setOpen(open === i ? null : i)}
-                style={{
-                  width: "100%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 20,
-                  padding: "24px 28px",
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  fontFamily: "inherit",
-                  textAlign: "left",
-                }}
-              >
-                <span style={{ fontSize: 17, fontWeight: 500, color: INK, lineHeight: 1.3 }}>{item.q}</span>
-                <span
-                  style={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: "50%",
-                    background: open === i ? PURPLE : "#EEE8DF",
-                    color: open === i ? "#fff" : "#555",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexShrink: 0,
-                    transition: "background 200ms, transform 200ms",
-                    transform: open === i ? "rotate(45deg)" : "none",
-                    fontSize: 20,
-                    fontWeight: 300,
-                    lineHeight: 1,
-                  }}
-                >
-                  +
-                </span>
-              </button>
-              {open === i && (
-                <div style={{ padding: "0 28px 28px" }}>
-                  <p style={{ fontSize: 15, lineHeight: 1.65, color: "#555", margin: 0, fontWeight: 450 }}>{item.a}</p>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ── Page ──────────────────────────────────────────────────────────────────────
-export default function PartnerPage() {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const stepsRef = useRef<HTMLElement>(null);
-  const aboutRef = useRef<HTMLElement>(null);
-  const reviewsRef = useRef<HTMLElement>(null);
-  const guaranteeRef = useRef<HTMLElement>(null);
-  const referralRef = useRef<HTMLElement>(null);
-  const ctaRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.from(".hero-eyebrow", { y: -16, opacity: 0, duration: 0.6, ease: "power3.out" });
-      gsap.from(".hero-h1", { y: 32, opacity: 0, duration: 0.9, ease: "power3.out", delay: 0.15 });
-      gsap.from(".hero-sub", { y: 24, opacity: 0, duration: 0.8, ease: "power3.out", delay: 0.3 });
-      gsap.from(".hero-cta", { y: 20, opacity: 0, duration: 0.7, ease: "power3.out", delay: 0.45 });
-      gsap.from(".hero-pills", { y: 16, opacity: 0, duration: 0.6, ease: "power3.out", delay: 0.55 });
-    },
-    { scope: heroRef }
-  );
-
-  useGSAP(
-    () => {
-      const st = { trigger: stepsRef.current!, start: "top 75%", toggleActions: "play none none none" };
-      gsap.from(".step-header", { y: 30, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: st });
-      gsap.from(".step-connector", { scaleX: 0, transformOrigin: "left center", duration: 1.2, ease: "power2.out", scrollTrigger: { ...st, start: "top 65%" } });
-      gsap.from(".step-card", { y: 40, opacity: 0, scale: 0.96, duration: 0.7, ease: "power3.out", stagger: 0.15, scrollTrigger: { ...st, start: "top 65%" } });
-    },
-    { scope: stepsRef }
-  );
-
-  useGSAP(
-    () => {
-      const st = { trigger: aboutRef.current!, start: "top 75%", toggleActions: "play none none none" };
-      gsap.from(".about-portrait", { x: -50, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: st });
-      gsap.from(".about-text", { x: 50, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: st });
-      gsap.from(".about-stat", { y: 20, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power2.out", scrollTrigger: { ...st, start: "top 65%" } });
-    },
-    { scope: aboutRef }
-  );
-
-  useGSAP(
-    () => {
-      gsap.from(".review-header", { y: 30, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: reviewsRef.current!, start: "top 80%", toggleActions: "play none none none" } });
-      gsap.from(".review-card", { y: 50, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.2, scrollTrigger: { trigger: reviewsRef.current!, start: "top 70%", toggleActions: "play none none none" } });
-    },
-    { scope: reviewsRef }
-  );
-
-  useGSAP(
-    () => {
-      const st = { trigger: guaranteeRef.current!, start: "top 75%", toggleActions: "play none none none" };
-      gsap.from(".guarantee-card", { scale: 0.95, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: st });
-      gsap.from(".guarantee-headline", { y: 30, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { ...st, start: "top 65%" } });
-    },
-    { scope: guaranteeRef }
-  );
-
-  useGSAP(
-    () => {
-      gsap.from(".referral-card", { y: 24, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: referralRef.current!, start: "top 82%", toggleActions: "play none none none" } });
-    },
-    { scope: referralRef }
-  );
-
-  useGSAP(
-    () => {
-      const st = { trigger: ctaRef.current!, start: "top 75%", toggleActions: "play none none none" };
-      gsap.from(".cta-card", { scale: 0.95, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: st });
-      gsap.from(".cta-content", { y: 40, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { ...st, start: "top 65%" } });
-    },
-    { scope: ctaRef }
-  );
-
-  return (
-    <div style={{ background: CANVAS, minHeight: "100vh", fontFamily: "inherit" }}>
-      <Nav />
-
-      {/* ── Hero ── */}
-      <div ref={heroRef} style={{ background: CANVAS, position: "relative", overflow: "hidden" }}>
-        {/* ambient glows */}
-        <div aria-hidden style={{ position: "absolute", top: -180, right: -140, width: 600, height: 600, borderRadius: "50%", background: `radial-gradient(circle, ${PURPLE}18 0%, transparent 70%)`, pointerEvents: "none" }} />
-        <div aria-hidden style={{ position: "absolute", bottom: -200, left: -100, width: 500, height: 500, borderRadius: "50%", background: `radial-gradient(circle, ${SPARK}0e 0%, transparent 70%)`, pointerEvents: "none" }} />
-
-        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "160px 32px 120px", position: "relative", zIndex: 1, textAlign: "center" }}>
-          <div className="hero-eyebrow">
-            <Eyebrow center color={PURPLE} dot={SPARK}>Partner program</Eyebrow>
-          </div>
-
-          <h1
-            className="hero-h1"
-            style={{ fontSize: "clamp(44px, 7vw, 96px)", lineHeight: 0.96, letterSpacing: "-0.04em", fontWeight: 500, color: INK, margin: "24px 0 28px" }}
-          >
-            Earn{" "}
-            <span style={{ color: PURPLE }}>€200</span>
-            <br />
-            per coach you refer.
+          <h1 className={p.title}>
+            Earn <span className={h.red}>€200</span> for every coach you refer.
           </h1>
-
-          <p
-            className="hero-sub"
-            style={{ fontSize: 20, lineHeight: 1.55, fontWeight: 450, color: "#555", margin: "0 auto 44px", maxWidth: 640 }}
-          >
-            A&amp;P Media helps online fitness coaches build a full calendar via Instagram — without cold outreach. Do you know coaches who want that too? Refer them and receive €200 for every coach who becomes a client.
-          </p>
-
-          <div className="hero-cta" style={{ display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap", marginBottom: 48 }}>
-            <a
-              href="https://cal.com/finn-ap-media/groeigesprek"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 10,
-                background: PURPLE,
-                color: CANVAS,
-                border: `1.5px solid ${PURPLE}`,
-                borderRadius: 20,
-                padding: "16px 32px",
-                fontFamily: "inherit",
-                fontWeight: 500,
-                fontSize: 16,
-                letterSpacing: "-0.01em",
-                textDecoration: "none",
-                transition: "background 240ms",
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = PURPLE_DEEP; e.currentTarget.style.borderColor = PURPLE_DEEP; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = PURPLE; e.currentTarget.style.borderColor = PURPLE; }}
-            >
-              Get in touch <Arrow size={15} />
+          <p className={p.lead}>You know coaches who need more clients. We fill their calendar. You get paid when they join.</p>
+          <div className={p.actions}>
+            <WhatsAppButton label="Become a partner" />
+            <a href="#how-it-works" className={p.ghostBtn}>
+              How it works
             </a>
           </div>
+          <ul className={p.pills}>
+            <li>No monthly obligations</li>
+            <li>Paid per closed deal</li>
+            <li>We refer back to you</li>
+          </ul>
+        </div>
 
-          <div className="hero-pills" style={{ display: "inline-flex", gap: 16, flexWrap: "wrap", justifyContent: "center" }}>
-            {["No monthly obligations", "Paid per closed deal", "Mutual referrals"].map((t) => (
-              <span key={t} style={{ fontSize: 13, fontWeight: 500, color: "#888", padding: "8px 16px", borderRadius: 999, border: "1px solid rgba(20,20,19,0.15)" }}>
-                {t}
-              </span>
-            ))}
+        {/* Steps */}
+        <div className={`${h.white} ${p.anchor}`} id="how-it-works">
+          <div className={`${h.container} ${p.stepsWrap}`}>
+            <h2 className={`${h.h2} ${h.purple}`} data-reveal>
+              Three steps. You only do the first.
+            </h2>
+            <ol className={p.steps}>
+              {steps.map((s, i) => (
+                <li key={s.title} className={i === steps.length - 1 ? p.stepLast : ""} data-reveal style={delay(i * 110)}>
+                  <span className={p.stepNum}>{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
-      </div>
 
-      {/* ── Hoe het werkt ── */}
-      <section ref={stepsRef} style={{ padding: "120px 32px 80px" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
-          <div className="step-header" style={{ textAlign: "center", maxWidth: 680, margin: "0 auto 64px" }}>
-            <Eyebrow center color={PURPLE} dot={SPARK}>How it works</Eyebrow>
-            <h2 style={{ fontSize: "clamp(30px, 4vw, 48px)", lineHeight: 1.08, letterSpacing: "-0.025em", fontWeight: 500, color: INK, margin: "20px 0 16px" }}>
-              Three steps. That's it.
-            </h2>
-            <p style={{ fontSize: 17, color: "#555", margin: 0, lineHeight: 1.55 }}>
-              You refer a name — I do the rest, and you receive €200.
+        {/* Who + refer back */}
+        <div className={`${h.container} ${p.cards}`}>
+          <div className={p.cardDark} data-reveal>
+            <h3>Who to send our way</h3>
+            <ul>
+              {whoToSend.map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+            </ul>
+          </div>
+          <div className={p.cardLight} data-reveal style={delay(120)}>
+            <h3>We refer coaches to you</h3>
+            <p>
+              Coaches often ask us about things we don’t do, like supplements, gym equipment or accounting software. If
+              that’s you, we send them your way.
             </p>
           </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20, position: "relative" }}>
-            <div className="step-connector" style={{ position: "absolute", left: "16%", right: "16%", top: 56, height: 2, background: `repeating-linear-gradient(to right, ${PURPLE}55 0, ${PURPLE}55 8px, transparent 8px, transparent 16px)`, zIndex: 0 }} />
-
-            {[
-              { n: "01", h: "You refer a lead", body: "Do you know an online fitness coach who wants to grow via Instagram? Send me a message with their contact details. That's all you need to do.", tag: "STEP 1" },
-              { n: "02", h: "I schedule the call", body: "I get in touch with the coach, schedule a free growth call and close the deal. You're not needed for anything else.", tag: "STEP 2" },
-              { n: "03", h: "You receive €200", body: "As soon as the coach makes their first payment, you receive €200 via bank transfer. Fast, transparent and hassle-free.", tag: "STEP 3" },
-            ].map((s, i) => (
-              <article key={i} className="step-card" style={{ background: LIFTED, borderRadius: 24, padding: "32px 28px", position: "relative", zIndex: 1, boxShadow: "0 4px 24px rgba(0,0,0,0.04)", minHeight: 280 }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
-                  <span style={{ width: 56, height: 56, borderRadius: "50%", background: PURPLE, color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 18, fontWeight: 600, letterSpacing: "-0.01em" }}>
-                    {s.n}
-                  </span>
-                  <span style={{ padding: "6px 12px", borderRadius: 999, background: "#EEE8DF", color: "#9A3A0A", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em" }}>
-                    {s.tag}
-                  </span>
-                </div>
-                <h3 style={{ fontSize: 22, lineHeight: 1.15, letterSpacing: "-0.02em", fontWeight: 500, color: INK, margin: "0 0 12px" }}>{s.h}</h3>
-                <p style={{ fontSize: 15, lineHeight: 1.55, fontWeight: 450, color: "#555", margin: 0 }}>{s.body}</p>
-              </article>
-            ))}
-          </div>
         </div>
-      </section>
 
-      {/* ── Calculator ── */}
-      <Calculator />
-
-      {/* ── Over A&P Media ── */}
-      <section ref={aboutRef} style={{ padding: "40px 32px 80px" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto", background: LIFTED, borderRadius: 40, boxShadow: "0 4px 24px rgba(0,0,0,0.04)", overflow: "hidden" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1.25fr" }}>
-            {/* Portrait */}
-            <div
-              className="about-portrait"
-              style={{ position: "relative", padding: 32, display: "flex", alignItems: "center", justifyContent: "center", background: `linear-gradient(180deg, ${PURPLE}08 0%, ${PURPLE}1a 100%)`, minHeight: 320 }}
-            >
-              <Image
-                src="/assets/finn-portrait.jpg"
-                alt="Finn — A&P Media"
-                width={400}
-                height={480}
-                style={{ maxWidth: "100%", maxHeight: 480, height: "auto", width: "auto", borderRadius: 24, display: "block", boxShadow: "0 24px 48px rgba(0,0,0,0.18)", objectFit: "cover" }}
-              />
-              <div style={{ position: "absolute", left: 48, bottom: 48, padding: "10px 16px", borderRadius: 999, background: "rgba(252,251,250,0.96)", fontSize: 13, fontWeight: 500, color: INK, display: "inline-flex", alignItems: "center", gap: 10, boxShadow: "0 8px 24px rgba(0,0,0,0.12)" }}>
-                <span style={{ width: 7, height: 7, borderRadius: "50%", background: SPARK, display: "inline-block" }} />
-                Finn — founder A&amp;P Media
-              </div>
-            </div>
-
-            {/* Copy */}
-            <div className="about-text" style={{ padding: "64px 56px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-              <Eyebrow color={PURPLE} dot={SPARK}>About A&amp;P Media</Eyebrow>
-              <h2 style={{ fontSize: "clamp(28px, 3.8vw, 44px)", lineHeight: 1.06, letterSpacing: "-0.025em", fontWeight: 500, color: INK, margin: "20px 0 20px" }}>
-                Proven results.<br /><span style={{ color: PURPLE }}>Real coaches.</span>
-              </h2>
-              <p style={{ fontSize: 17, lineHeight: 1.6, fontWeight: 450, color: "#262627", margin: "0 0 16px" }}>
-                I build content systems for online fitness coaches. I handle everything: scripting, editing, posting and the strategy behind it. Coaches only have to film.
-              </p>
-              <p style={{ fontSize: 17, lineHeight: 1.6, fontWeight: 450, color: "#262627", margin: "0 0 24px" }}>
-                My collaboration with Energize Gym shows what's possible: Ben Veldhuis — owner — wrote to me: <em style={{ color: INK, fontStyle: "normal", fontWeight: 500 }}>"With his fast and skilled approach, he managed to deliver a great result."</em> One of my coaches went from 0 posts on his profile to his first paying clients within the first few weeks.
-              </p>
-
-              <div style={{ display: "flex", gap: 32, paddingTop: 24, borderTop: "1px solid #EEE8DF" }}>
-                {[
-                  { v: "60 days", l: "from 0 to first clients" },
-                ].map((s, i) => (
-                  <div key={i} className="about-stat">
-                    <div style={{ fontSize: 26, fontWeight: 500, letterSpacing: "-0.02em", color: PURPLE, lineHeight: 1 }}>{s.v}</div>
-                    <div style={{ fontSize: 12, color: "#696969", marginTop: 6, letterSpacing: "0.04em", textTransform: "uppercase" }}>{s.l}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Reviews ── */}
-      <section ref={reviewsRef} style={{ padding: "40px 32px 80px" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
-          <div className="review-header" style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 56px" }}>
-            <Eyebrow center color={PURPLE} dot={SPARK}>What coaches say</Eyebrow>
-            <h2 style={{ fontSize: "clamp(30px, 4vw, 48px)", lineHeight: 1.05, letterSpacing: "-0.025em", fontWeight: 500, color: INK, margin: "20px 0 0" }}>
-              Results from <span style={{ color: PURPLE }}>real coaches.</span>
+        {/* FAQ */}
+        <div className={h.white}>
+          <div className={`${h.container} ${p.faqWrap}`}>
+            <h2 className={`${h.h2} ${h.purple}`} data-reveal>
+              Questions
             </h2>
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}>
-            {[
-              { quote: "With his fast and skilled approach, he managed to deliver a great result. Thanks Finn.", name: "Ben Veldhuis", role: "Owner Energize Gym", initials: "BV" },
-              { quote: "I experience the collaboration with Finn Laan as very pleasant. Finn is a proactive marketer who takes initiative and responsibility. He also shows a lot of patience, thinks things through carefully, and always keeps his agreements neatly. As a result, the collaboration runs smoothly and reliably.", name: "Mischa Geman", role: "Owner Podcast Pilots", initials: "MG" },
-              { quote: "I found the collaboration with Finn Laan very pleasant. He always delivered on time and always kept his agreements. We also always had clear communication, which I always found very pleasant.", name: "Esther Riley", role: "Owner Confident English", initials: "ER" },
-            ].map((r, i) => (
-              <article key={i} className="review-card" style={{ background: LIFTED, borderRadius: 24, padding: 32, display: "flex", flexDirection: "column", gap: 24, boxShadow: "0 4px 24px rgba(0,0,0,0.04)" }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                  <div style={{ fontSize: 56, lineHeight: 0.7, color: PURPLE, fontFamily: "Georgia, serif", fontWeight: 700 }}>&ldquo;</div>
-                  <span style={{ display: "inline-flex", gap: 2 }}>
-                    {[0, 1, 2, 3, 4].map((s) => (
-                      <svg key={s} width="14" height="14" viewBox="0 0 24 24" fill={SPARK}>
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26" />
-                      </svg>
-                    ))}
-                  </span>
-                </div>
-                <p style={{ fontSize: 16, lineHeight: 1.55, color: "#262627", margin: 0, flex: 1, fontWeight: 450 }}>{r.quote}</p>
-                <div style={{ display: "flex", alignItems: "center", gap: 14, paddingTop: 20, borderTop: "1px solid #EEE8DF" }}>
-                  <div style={{ width: 44, height: 44, borderRadius: "50%", background: `${PURPLE}11`, color: PURPLE, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 700, letterSpacing: "0.04em", flexShrink: 0 }}>
-                    {r.initials}
-                  </div>
-                  <div>
-                    <div style={{ fontSize: 14, fontWeight: 500, color: INK }}>{r.name}</div>
-                    <div style={{ fontSize: 12, color: "#696969" }}>{r.role}</div>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Garantie ── */}
-      <section ref={guaranteeRef} style={{ padding: "40px 32px 80px" }}>
-        <div
-          className="guarantee-card"
-          style={{ maxWidth: 1100, margin: "0 auto", background: INK, color: CANVAS, borderRadius: 40, padding: "88px 48px", position: "relative", overflow: "hidden", textAlign: "center" }}
-        >
-          {/* watermark */}
-          <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", fontSize: "clamp(200px, 28vw, 360px)", fontWeight: 500, letterSpacing: "-0.05em", color: `${SPARK}09`, lineHeight: 0.9, pointerEvents: "none", userSelect: "none" }}>
-            60
-          </div>
-
-          {/* Seal */}
-          <div style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center", marginBottom: 32 }}>
-            <div style={{ position: "absolute", inset: -8, borderRadius: "50%", background: `${SPARK}22`, width: "calc(100% + 16px)", height: "calc(100% + 16px)", top: -8, left: -8 }} />
-            <div style={{ position: "relative", width: 96, height: 96, borderRadius: "50%", background: SPARK, color: INK, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, letterSpacing: "0.04em", textAlign: "center", lineHeight: 1.1, padding: 12 }}>
-              GUARANTEE OR FREE
+            <div className={p.faq} data-reveal style={delay(100)}>
+              {faqs.map((f) => (
+                <details key={f.q}>
+                  <summary>
+                    {f.q}
+                    <span aria-hidden="true" />
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
+        </div>
 
-          <Eyebrow center color={CANVAS} dot={SPARK}>The guarantee</Eyebrow>
-
-          <h2
-            className="guarantee-headline"
-            style={{ fontSize: "clamp(36px, 5.5vw, 72px)", lineHeight: 0.97, letterSpacing: "-0.035em", fontWeight: 500, color: CANVAS, margin: "24px 0 24px", position: "relative" }}
-          >
-            10 qualified intakes
-            <br />
-            in <span style={{ color: SPARK }}>60 days.</span>
+        {/* Final CTA */}
+        <div className={`${h.container} ${h.final}`} data-reveal>
+          <h2 className={h.finalTitle}>
+            Let’s work <span className={h.red}>together.</span>
           </h2>
-
-          <p style={{ fontSize: 20, lineHeight: 1.4, fontWeight: 500, color: CANVAS, margin: "0 auto 16px", maxWidth: 720, position: "relative" }}>
-            Guaranteed — or I keep working for free until they're there.
-          </p>
-
-          <p style={{ fontSize: 17, lineHeight: 1.55, fontWeight: 450, color: "rgba(243,240,238,0.7)", margin: "0 auto 40px", maxWidth: 620, position: "relative" }}>
-            For you as a partner, this means: the coaches you refer are always in good hands. If I don't hit the guarantee, I keep working for free — your reputation is always on the line and I respect that.
-          </p>
-
-          <div style={{ display: "inline-flex", gap: 12, flexWrap: "wrap", justifyContent: "center", position: "relative" }}>
-            {["No hidden costs", "No long contracts", "Fully results-based"].map((t) => (
-              <span key={t} style={{ padding: "10px 18px", borderRadius: 999, background: "rgba(243,240,238,0.08)", color: CANVAS, fontSize: 13, fontWeight: 500, border: "1px solid rgba(243,240,238,0.15)" }}>
-                ✓ {t}
-              </span>
-            ))}
-          </div>
+          <p className={h.finalLead}>No obligations, no minimums. Just send a message.</p>
+          <WhatsAppButton label="Get in touch" />
         </div>
-      </section>
+      </main>
 
-      {/* ── Wederzijdse verwijzingen ── */}
-      <section ref={referralRef} style={{ padding: "0 32px 80px" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <div
-            className="referral-card"
-            style={{ background: `${PURPLE}0d`, border: `1px solid ${PURPLE}20`, borderRadius: 28, padding: "40px 48px", display: "flex", alignItems: "center", gap: 32 }}
-          >
-            <div style={{ width: 56, height: 56, borderRadius: "50%", background: PURPLE, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M17 1l4 4-4 4" />
-                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
-                <path d="M7 23l-4-4 4-4" />
-                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
-              </svg>
-            </div>
-            <div>
-              <div style={{ fontSize: 14, fontWeight: 700, color: PURPLE, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 8 }}>Mutual referrals</div>
-              <p style={{ fontSize: 16, lineHeight: 1.55, color: "#262627", margin: 0, fontWeight: 450 }}>
-                Collaboration works both ways. When coaches ask me questions about services outside my offer — supplements, gym equipment, accounting software — I actively refer them back to my partners. That's how you and I build a network that works for everyone.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── FAQ ── */}
-      <FAQ />
-
-      {/* ── Bottom CTA ── */}
-      <section ref={ctaRef} style={{ padding: "40px 32px 120px" }}>
-        <div
-          className="cta-card"
-          style={{ maxWidth: 1100, margin: "0 auto", background: `linear-gradient(135deg, ${PURPLE} 0%, ${PURPLE_DEEP} 100%)`, color: CANVAS, borderRadius: 40, padding: "96px 48px", position: "relative", overflow: "hidden", textAlign: "center" }}
-        >
-          {/* arc decorations */}
-          <svg width="900" height="900" viewBox="0 0 900 900" style={{ position: "absolute", left: "50%", top: "120%", transform: "translate(-50%, -50%)", opacity: 0.18, pointerEvents: "none" }}>
-            <path d="M 50 450 A 400 400 0 1 1 850 450" stroke={SPARK} strokeWidth="2" fill="none" strokeDasharray="1300" />
-            <path d="M 150 450 A 300 300 0 1 1 750 450" stroke={SPARK} strokeWidth="1.5" fill="none" opacity="0.7" strokeDasharray="1000" />
-            <path d="M 250 450 A 200 200 0 1 1 650 450" stroke={SPARK} strokeWidth="1" fill="none" opacity="0.4" strokeDasharray="700" />
-          </svg>
-
-          <div className="cta-content" style={{ position: "relative" }}>
-            <Eyebrow center color={CANVAS} dot={SPARK}>Start the partnership</Eyebrow>
-            <h2 style={{ fontSize: "clamp(36px, 5.5vw, 72px)", lineHeight: 0.98, letterSpacing: "-0.035em", fontWeight: 500, color: CANVAS, margin: "24px auto 24px", maxWidth: 820 }}>
-              Get in touch to discuss
-              <br />
-              the partnership.
-            </h2>
-            <p style={{ fontSize: 19, lineHeight: 1.5, fontWeight: 450, color: "rgba(243,240,238,0.8)", margin: "0 auto 44px", maxWidth: 560 }}>
-              No obligations. No sales pitch. I'll look with you at whether it's a match — and what you can earn.
-            </p>
-            <div style={{ display: "flex", justifyContent: "center", marginBottom: 32 }}>
-              <a
-                href="https://cal.com/finn-ap-media/groeigesprek"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ display: "inline-flex", alignItems: "center", gap: 14, padding: "20px 44px", background: SPARK, color: INK, border: 0, borderRadius: 999, cursor: "pointer", fontFamily: "inherit", fontSize: 18, fontWeight: 600, letterSpacing: "-0.01em", boxShadow: "0 24px 48px rgba(0,0,0,0.28)", textDecoration: "none", transition: "transform 200ms" }}
-                onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-3px)")}
-                onMouseLeave={(e) => (e.currentTarget.style.transform = "none")}
-              >
-                Get in touch <Arrow size={18} />
-              </a>
-            </div>
-            <div style={{ display: "inline-flex", gap: 24, flexWrap: "wrap", justifyContent: "center", fontSize: 13, color: "rgba(243,240,238,0.65)" }}>
-              <span>✓ Direct payout per deal</span>
-              <span>✓ No minimums or obligations</span>
-              <span>✓ Mutual referrals</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-
-      {/* Mobile responsive overrides */}
-      <style>{`
-        @media (max-width: 900px) {
-          .partner-steps { grid-template-columns: 1fr !important; }
-        }
-        @media (max-width: 768px) {
-          [style*="grid-template-columns: repeat(3, 1fr)"] {
-            grid-template-columns: 1fr !important;
-          }
-          [style*="grid-template-columns: 1fr 1.25fr"] {
-            grid-template-columns: 1fr !important;
-          }
-          [style*="grid-template-columns: repeat(2, 1fr)"],
-          [style*="grid-template-columns: repeat(3, 1fr)"] {
-            grid-template-columns: 1fr !important;
-          }
-          [style*="grid-template-columns: 1fr 1fr"] {
-            grid-template-columns: 1fr !important;
-          }
-          [style*="padding: 64px 56px"] {
-            padding: 40px 28px !important;
-          }
-          [style*="padding: 88px 48px"] {
-            padding: 64px 28px !important;
-          }
-          [style*="padding: 96px 48px"] {
-            padding: 64px 28px !important;
-          }
-          [style*="padding: 40px 48px"] {
-            padding: 28px 24px !important;
-            flex-direction: column !important;
-          }
-        }
-      `}</style>
+      <ScrollReveal pendingClass={h.pending} shownClass={h.shown} />
+      <SiteFooter />
     </div>
   );
 }
