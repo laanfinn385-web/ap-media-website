@@ -148,9 +148,105 @@
   justify-self: center;
   width: min(430px, 100%);
   height: 556px;
-  /* Cut the phone off straight at the bottom, but let its shadow show on the other sides */
-  clip-path: inset(-160px -160px 0 -160px);
+  position: relative;
+  /* Cut the phone off straight at the bottom, but let everything else show around it */
+  clip-path: inset(-800px -800px 0 -800px);
 }
+.phone { position: relative; z-index: 1; }
+
+/* Red hand-drawn underline under "Guaranteed." */
+.underlined { position: relative; display: inline-block; }
+.swoosh {
+  position: absolute;
+  left: 0;
+  bottom: -0.16em;
+  width: 74%;
+  height: 0.2em;
+  overflow: visible;
+}
+.swoosh path {
+  fill: none;
+  stroke: #ff3131;
+  stroke-width: 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Faint rings behind the phone */
+.rings {
+  position: absolute;
+  left: 50%;
+  top: 245px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.rings i {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  width: var(--s);
+  height: var(--s);
+  left: calc(var(--s) / -2);
+  top: calc(var(--s) / -2);
+}
+.rings i:nth-child(1) { --s: 580px; }
+.rings i:nth-child(2) { --s: 840px; }
+.rings i:nth-child(3) { --s: 1100px; }
+
+/* Floating cards around the phone */
+.float {
+  position: absolute;
+  z-index: 2;
+  background: #fff;
+  color: #1b1030;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(20, 0, 40, 0.4);
+}
+.float strong { display: block; color: #430074; font-weight: 600; font-size: 15px; }
+.float small { display: block; color: #5c5470; font-size: 12.5px; margin-top: 3px; }
+.floatMsg { top: 87px; right: -55px; width: 232px; padding: 14px 16px 16px; }
+.msgHead { display: flex; align-items: center; gap: 10px; }
+.msgHead strong { font-size: 13px; }
+.msgTime { margin-left: auto; font-size: 12px; color: #5c5470; }
+.igIcon, .bookedIcon, .viewsIcon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.igIcon { width: 30px; height: 30px; background: #430074; color: #fff; }
+.msgBubble {
+  margin: 12px 0 0;
+  background: #f3eefa;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.floatBooked {
+  top: 307px;
+  left: -51px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px 14px 16px;
+}
+.bookedIcon { width: 36px; height: 36px; border-radius: 10px; background: #ff3131; color: #fff; }
+.floatViews {
+  top: 447px;
+  right: -42px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px 12px 14px;
+  background: #1a0030;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+.floatViews strong { color: #fff; font-size: 16px; }
+.floatViews small { color: rgba(255, 255, 255, 0.75); font-size: 11.5px; }
+.viewsIcon { width: 34px; height: 34px; background: rgba(255, 49, 49, 0.18); color: #ff3131; }
 .phone {
   height: calc(100% + 120px);
   background: #1a0030;
@@ -454,6 +550,17 @@
   .hero { padding-top: 48px; }
   .heroCopy { padding-bottom: 48px; }
   .phoneWrap { width: min(360px, 100%); height: 420px; }
+  .rings { top: 190px; }
+  .floatMsg { top: 64px; right: -10px; width: 196px; padding: 11px 12px 12px; border-radius: 16px; }
+  .msgBubble { font-size: 11.5px; padding: 8px 10px; margin-top: 9px; }
+  .igIcon { width: 26px; height: 26px; }
+  .floatBooked { top: 232px; left: -10px; padding: 10px 14px 10px 11px; gap: 9px; border-radius: 16px; }
+  .bookedIcon { width: 30px; height: 30px; }
+  .float strong { font-size: 13px; }
+  .float small { font-size: 11px; }
+  .floatViews { top: 330px; right: -10px; padding: 9px 14px 9px 10px; }
+  .floatViews strong { font-size: 14px; }
+  .viewsIcon { width: 28px; height: 28px; }
   .phone { border-radius: 48px; padding: 8px; }
   .screen { border-radius: 40px; }
   .status { padding: 13px 20px 0 24px; height: 40px; font-size: 13px; }
@@ -500,6 +607,22 @@
   from { opacity: 0; transform: translateY(80px); }
   to { opacity: 1; transform: none; }
 }
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
 @keyframes callIn {
   from { opacity: 0; transform: scale(0.4); }
   to { opacity: 1; transform: none; }
@@ -514,6 +637,14 @@
   .phoneWrap .phone { animation: phoneUp 1000ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both; }
 
   /* Each week's booked intake call pops in, one after another */
+  /* Underline draws itself, rings fade in, cards pop in and then drift gently */
+  .swoosh path { stroke-dasharray: 1; animation: draw 700ms cubic-bezier(0.65, 0, 0.35, 1) 700ms both; }
+  .rings { animation: fadeIn 1400ms ease 300ms both; }
+  .float { animation: cardIn 600ms cubic-bezier(0.16, 1, 0.3, 1) both, drift 6s ease-in-out infinite; }
+  .floatMsg { animation-delay: 1300ms, 1900ms; }
+  .floatViews { animation-delay: 1700ms, 2300ms; }
+  .floatBooked { animation-delay: 2400ms, 3000ms; }
+
   .calEvent {
     animation: callIn 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
     animation-delay: calc(900ms + var(--r) * 180ms);

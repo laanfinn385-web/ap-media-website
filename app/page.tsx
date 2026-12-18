@@ -31,6 +31,48 @@ const calendarDays = Array.from({ length: 56 }, (_, i) => {
 function PhoneCalendar() {
   return (
     <div className={h.phoneWrap} aria-hidden="true">
+      <div className={h.rings}>
+        <i />
+        <i />
+        <i />
+      </div>
+      <div className={`${h.float} ${h.floatMsg}`}>
+        <div className={h.msgHead}>
+          <span className={h.igIcon}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <strong>New message</strong>
+          <span className={h.msgTime}>2m</span>
+        </div>
+        <p className={h.msgBubble}>Saw your reel. How do I start working with you?</p>
+      </div>
+      <div className={`${h.float} ${h.floatBooked}`}>
+        <span className={h.bookedIcon}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="5" width="18" height="16" rx="2.5" />
+            <path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4" />
+          </svg>
+        </span>
+        <span>
+          <strong>Intake call booked</strong>
+          <small>From an Instagram DM · now</small>
+        </span>
+      </div>
+      <div className={`${h.float} ${h.floatViews}`}>
+        <span className={h.viewsIcon}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
+          </svg>
+        </span>
+        <span>
+          <strong>150K+ views</strong>
+          <small>in the first 2 months</small>
+        </span>
+      </div>
       <div className={h.phone}>
         <div className={h.screen}>
           <div className={h.status}>
@@ -209,7 +251,12 @@ export default function Home() {
             <h1 className={h.h1}>
               8 intake calls in <span className={h.nowrap}>8 weeks.</span>
               <br />
-              <strong className={h.red}>Guaranteed.</strong>
+              <strong className={`${h.red} ${h.underlined}`}>
+                Guaranteed.
+                <svg className={h.swoosh} viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M3 15 C 70 6, 170 3, 297 9" pathLength={1} />
+                </svg>
+              </strong>
             </h1>
             <p className={h.heroLead}>
               Plus the audience, the system and the 20 hours a week that come with it. All done for you. You just
