@@ -110,8 +110,9 @@
   grid-template-columns: 1fr 1fr;
   gap: 64px;
   align-items: center;
-  padding: 72px 0 96px;
+  padding: 72px 0 0;
 }
+.heroCopy { padding-bottom: 72px; }
 .h1 {
   font-family: var(--font-archivo-black), "Archivo Black", Arial, sans-serif;
   font-weight: 400;
@@ -141,41 +142,130 @@
   margin: 0;
 }
 
-.gridCard {
-  background: #350060;
-  border-radius: 36px;
-  padding: 40px 36px 36px;
-  box-shadow: 0 30px 80px rgba(20, 0, 40, 0.45);
+/* Hero phone: a calendar with one booked intake call each week */
+.phoneWrap {
+  align-self: end;
+  justify-self: center;
+  width: min(430px, 100%);
+  height: 556px;
+  overflow: hidden;
 }
-.gridHead {
+.phone {
+  background: #1a0030;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 58px;
+  padding: 10px;
+  box-shadow: 0 40px 100px rgba(20, 0, 40, 0.55);
+}
+.screen {
+  background: #fff;
+  border-radius: 48px;
+  overflow: hidden;
+  color: #1b1030;
+}
+.status {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 16px 26px 0 30px;
+  height: 46px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.island {
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  width: 96px;
+  height: 28px;
+  margin-left: -48px;
+  border-radius: 20px;
+  background: #1a0030;
+}
+.statusIcons { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+.battery {
+  display: inline-block;
+  width: 24px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  padding: 1.5px;
+}
+.battery i { display: block; width: 75%; height: 100%; border-radius: 1.5px; background: currentColor; }
+.calBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 14px 12px;
+}
+.calBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ddd6e8;
+  border-radius: 999px;
+  padding: 6px 14px;
   font-size: 13px;
-  margin-bottom: 26px;
+  font-weight: 500;
+  color: #430074;
 }
-.gridHead > span:first-child {
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.85);
-}
-.legend { display: inline-flex; align-items: center; gap: 6px; color: rgba(255, 255, 255, 0.85); }
-.legend i { width: 10px; height: 10px; border-radius: 50%; background: #ff3131; display: inline-block; }
-.dots {
+.calBtn:last-child { margin-left: auto; color: #5c5470; }
+.calArrows { display: inline-flex; gap: 14px; padding: 0 4px; color: #5c5470; }
+.calTitle { font-size: 15px; font-weight: 600; color: #430074; white-space: nowrap; }
+.cal {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 12px;
-  max-width: 420px;
-  margin: 0 auto;
+  border-top: 1px solid #ece8f2;
 }
-.dot, .dotOn { aspect-ratio: 1; border-radius: 50%; background: #4e1f73; }
-.dotOn { background: #ff3131; }
-.gridFoot {
+.calHead {
   text-align: center;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.85);
-  margin: 24px 0 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5c5470;
+  padding: 9px 0 7px;
+  border-right: 1px solid #ece8f2;
+  border-bottom: 1px solid #ece8f2;
+}
+.calCell {
+  height: 50px;
+  padding: 7px 3px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  border-right: 1px solid #ece8f2;
+  border-bottom: 1px solid #ece8f2;
+  min-width: 0;
+}
+.calHead:nth-child(7n), .calCell:nth-child(7n) { border-right: 0; }
+.calWeekend { background: #f8f5fc; color: #8a8199; }
+.calToday {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #430074;
+  color: #fff;
+  font-weight: 700;
+  font-size: 10px;
+}
+.calEvent {
+  max-width: 100%;
+  background: #ff3131;
+  color: #fff;
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ---------- Stats ---------- */
@@ -340,8 +430,8 @@
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1024px) {
-  .hero { grid-template-columns: 1fr; padding-bottom: 72px; }
-  .gridCard { max-width: 520px; }
+  .hero { grid-template-columns: 1fr; gap: 0; }
+  .heroCopy { padding-bottom: 64px; }
   .problem { grid-template-columns: 1fr; gap: 48px; padding: 96px 0; }
   .system { grid-template-columns: 1fr; gap: 48px; padding: 88px 0; }
   .about { grid-template-columns: 1fr; gap: 48px; padding-top: 110px; }
@@ -357,8 +447,20 @@
   .navShort { display: inline; }
   .navBtn { padding: 12px 16px; font-size: 13px; }
 
-  .hero { padding: 48px 0 56px; }
-  .gridCard { display: none; }
+  .hero { padding-top: 48px; }
+  .heroCopy { padding-bottom: 48px; }
+  .phoneWrap { width: min(360px, 100%); height: 420px; }
+  .phone { border-radius: 48px; padding: 8px; }
+  .screen { border-radius: 40px; }
+  .status { padding: 13px 20px 0 24px; height: 40px; font-size: 13px; }
+  .island { width: 80px; height: 24px; margin-left: -40px; top: 9px; }
+  .calBar { gap: 6px; padding: 12px 10px 10px; }
+  .calBtn { padding: 5px 10px; font-size: 11px; gap: 5px; }
+  .calArrows { gap: 8px; padding: 0; }
+  .calTitle { font-size: 12px; }
+  .calHead { font-size: 9px; }
+  .calCell { height: 44px; font-size: 10px; }
+  .calEvent { font-size: 8px; padding: 2px 3px; }
   .heroLead { font-size: 17px; margin: 28px 0 32px; }
   .redBtn { font-size: 14px; padding: 16px 20px; }
   .proof { flex-direction: column; align-items: flex-start; gap: 14px; }
@@ -390,14 +492,13 @@
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes dotIn {
-  from { opacity: 0; transform: scale(0.3); }
+@keyframes phoneUp {
+  from { opacity: 0; transform: translateY(80px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes dotLight {
-  0% { background: #4e1f73; transform: scale(1); }
-  45% { background: #ff3131; transform: scale(1.22); box-shadow: 0 0 0 8px rgba(255, 49, 49, 0.18); }
-  100% { background: #ff3131; transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 49, 49, 0); }
+@keyframes callIn {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -406,17 +507,12 @@
   .heroCopy > :nth-child(2) { animation-delay: 120ms; }
   .heroCopy > :nth-child(3) { animation-delay: 240ms; }
   .heroCopy > :nth-child(4) { animation-delay: 360ms; }
-  .gridCard { animation: fadeUp 900ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both; }
+  .phoneWrap .phone { animation: phoneUp 1000ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both; }
 
-  /* Dots appear one at a time, then each week's booked call lights up red */
-  .dot, .dotOn {
-    animation: dotIn 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-    animation-delay: calc(300ms + var(--i) * 22ms);
-  }
-  .dotOn {
-    background: #4e1f73;
-    animation: dotIn 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both, dotLight 600ms ease-out forwards;
-    animation-delay: calc(300ms + var(--i) * 22ms), calc(1700ms + var(--r) * 180ms);
+  /* Each week's booked intake call pops in, one after another */
+  .calEvent {
+    animation: callIn 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(900ms + var(--r) * 180ms);
   }
 
 }

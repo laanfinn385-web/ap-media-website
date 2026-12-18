@@ -18,8 +18,75 @@ const coaches = [
   { name: "Rob", src: "/assets/home/rob.jpg" },
 ];
 
-// 7 columns x 8 rows (one row per week); the column of the red dot is the booked call.
+// 8 weeks from Mon 21 Dec 2026; the weekday (0 = Mon) of each week's booked intake call.
 const bookedPerWeek = [3, 1, 5, 1, 2, 4, 1, 5];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const calendarDays = Array.from({ length: 56 }, (_, i) => {
+  const d = new Date(2026, 11, 21 + i);
+  const day = d.getDate();
+  return day === 1 ? `${MONTHS[d.getMonth()]} 1` : String(day);
+});
+
+function PhoneCalendar() {
+  return (
+    <div className={h.phoneWrap} aria-hidden="true">
+      <div className={h.phone}>
+        <div className={h.screen}>
+          <div className={h.status}>
+            <span>9:41</span>
+            <i className={h.island} />
+            <span className={h.statusIcons}>
+              <svg width="18" height="11" viewBox="0 0 18 11" fill="currentColor">
+                <rect x="0" y="7" width="3" height="4" rx="1" />
+                <rect x="5" y="5" width="3" height="6" rx="1" />
+                <rect x="10" y="2.5" width="3" height="8.5" rx="1" />
+                <rect x="15" y="0" width="3" height="11" rx="1" />
+              </svg>
+              4G
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M1.5 4.2a9.5 9.5 0 0 1 13 0M4.2 7a5.6 5.6 0 0 1 7.6 0" />
+                <circle cx="8" cy="10" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span className={h.battery}><i /></span>
+            </span>
+          </div>
+          <div className={h.calBar}>
+            <span className={h.calBtn}>Today</span>
+            <span className={h.calArrows}>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6.5 1 1.5 6l5 5" /></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m1.5 1 5 5-5 5" /></svg>
+            </span>
+            <span className={h.calTitle}>Dec 2026 — Feb 2027</span>
+            <span className={h.calBtn}>
+              Month
+              <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="m1 1 4 4 4-4" /></svg>
+            </span>
+          </div>
+          <div className={h.cal}>
+            {WEEKDAYS.map((w) => (
+              <span key={w} className={h.calHead}>{w}</span>
+            ))}
+            {calendarDays.map((label, i) => {
+              const row = Math.floor(i / 7);
+              const col = i % 7;
+              return (
+                <span key={i} className={`${h.calCell} ${col > 4 ? h.calWeekend : ""}`}>
+                  <span className={i === 0 ? h.calToday : undefined}>{label}</span>
+                  {bookedPerWeek[row] === col && (
+                    <span className={h.calEvent} style={{ "--r": row } as React.CSSProperties}>
+                      Intake call
+                    </span>
+                  )}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const stats = [
   { value: "150K+", label: "views generated" },
@@ -155,26 +222,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className={h.gridCard} aria-hidden="true">
-            <div className={h.gridHead}>
-              <span>Your next 8 weeks</span>
-              <span className={h.legend}>
-                <i /> Intake call booked
-              </span>
-            </div>
-            <div className={h.dots}>
-              {bookedPerWeek.flatMap((col, row) =>
-                Array.from({ length: 7 }, (_, c) => (
-                  <span
-                    key={`${row}-${c}`}
-                    className={c === col ? h.dotOn : h.dot}
-                    style={{ "--i": row * 7 + c, "--r": row } as React.CSSProperties}
-                  />
-                ))
-              )}
-            </div>
-            <p className={h.gridFoot}>One booked call a week, for 8 weeks</p>
-          </div>
+          <PhoneCalendar />
         </div>
 
         {/* Results after 2 months */}
