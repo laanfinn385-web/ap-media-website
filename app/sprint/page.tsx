@@ -58,7 +58,7 @@ function ClaimButton({ large = false }: { large?: boolean }) {
 
 export default function SprintPage() {
   return (
-    <>
+    <div className={s.page}>
       <header className={s.header}>
         <Link href="/" aria-label="A&P Media home">
           <Image src="/assets/sprint/logo-tight.png" alt="A&P Media" width={566} height={160} className={s.logo} priority />
@@ -170,6 +170,6 @@ export default function SprintPage() {
           <span>Client acquisition for online fitness coaches.</span>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

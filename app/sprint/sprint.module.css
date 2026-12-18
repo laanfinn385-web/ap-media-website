@@ -1,5 +1,12 @@
 /* /sprint — free 7-day intake sprint landing page */
 
+.page { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.h1, .h2, .finalTitle, .cta {
+  font-family: var(--font-archivo-black), "Archivo Black", Arial, sans-serif;
+  font-weight: 400 !important;
+}
+.h1, .h2, .finalTitle { letter-spacing: -0.01em !important; }
+
 .header {
   background: #fff;
   display: flex;
