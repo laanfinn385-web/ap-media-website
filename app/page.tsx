@@ -6,9 +6,18 @@ import { ArrowIcon, SiteFooter, SiteNav, SprintButton } from "@/components/site/
 import h from "./home.module.css";
 
 export const metadata: Metadata = {
-  title: "A&P Media — 8 intake calls in 8 weeks. Guaranteed.",
+  title: "A&P Media | Instagram Marketing for Online Fitness Coaches",
   description:
-    "We turn your Instagram profile into booked intake calls, all done for you. Miss it, and we keep working for free. Start with a free 7-day intake sprint.",
+    "Marketing for online fitness coaches. We've helped coaches go from zero to their first real intakes and clients from Instagram with the Full Schedule Method.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "A&P Media | Instagram Marketing for Online Fitness Coaches",
+    description:
+      "Marketing for online fitness coaches. We've helped coaches go from zero to their first real intakes and clients from Instagram with the Full Schedule Method.",
+    url: "/",
+    siteName: "A&P Media",
+    type: "website",
+  },
 };
 
 
